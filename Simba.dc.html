@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="./image-slot.js"></script>
+<style>
+  body{margin:0;}
+  a{color:{{accentColor}};text-decoration:none;}
+  a:hover{text-decoration:underline;}
+</style>
+</helmet>
+<div dir="rtl" style="direction:rtl;display:flex;min-height:100vh;width:100%;background:#FAFAFA;font-family:'Assistant',sans-serif;color:#171717;">
+
+  <aside style="width:250px;flex-shrink:0;background:#fff;border-left:1px solid #efefef;display:flex;flex-direction:column;padding:22px 0;">
+    <div style="display:flex;align-items:center;gap:10px;padding:0 20px 20px;">
+      <div style="width:28px;height:28px;border-radius:50%;background:#374151;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <i class="fa-solid fa-shield-halved" style="color:#fff;font-size:12px;"></i>
+      </div>
+      <span style="font-size:20px;font-weight:800;color:#374151;">סימבה</span>
+    </div>
+
+    <nav style="display:flex;flex-direction:column;gap:2px;padding:0 14px;">
+      <sc-for list="{{topNav}}" as="item" hint-placeholder-count="3">
+        <div onClick="{{item.onClick}}" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:8px;cursor:pointer;background:{{item.bg}};color:{{item.color}};font-weight:{{item.weight}};">
+          <div style="width:30px;height:30px;border-radius:8px;background:{{item.iconBg}};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <i class="{{item.icon}}" style="font-size:15px;color:{{item.iconColor}};"></i>
+          </div>
+          <span style="font-size:14px;font-weight:700;flex:1;">{{item.label}}</span>
+        </div>
+      </sc-for>
+
+      
+
+      <sc-for list="{{groupNav}}" as="item" hint-placeholder-count="4">
+        <div onClick="{{item.onClick}}" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:8px;cursor:pointer;background:{{item.bg}};color:{{item.color}};">
+          <div style="width:30px;height:30px;border-radius:8px;background:{{item.iconBg}};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <i class="{{item.icon}}" style="font-size:15px;color:{{item.iconColor}};"></i>
+          </div>
+          <span style="font-size:14px;font-weight:700;flex:1;">{{item.label}}</span>
+          <i class="fa-solid fa-chevron-down" style="font-size:11px;color:#5D7285;"></i>
+        </div>
+      </sc-for>
+
+      <sc-for list="{{bottomNav}}" as="item" hint-placeholder-count="3">
+        <div onClick="{{item.onClick}}" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:8px;cursor:pointer;background:{{item.bg}};color:{{item.color}};">
+          <div style="width:30px;height:30px;border-radius:8px;background:{{item.iconBg}};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <i class="{{item.icon}}" style="font-size:15px;color:{{item.iconColor}};"></i>
+          </div>
+          <span style="font-size:14px;font-weight:700;flex:1;">{{item.label}}</span>
+        </div>
+      </sc-for>
+    </nav>
+
+    <div style="margin-top:auto;padding:0 14px;">
+      <sc-for list="{{footerNav}}" as="item" hint-placeholder-count="2">
+        <div onClick="{{item.onClick}}" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:8px;cursor:pointer;background:{{item.bg}};color:{{item.color}};">
+          <div style="width:30px;height:30px;border-radius:8px;background:{{item.iconBg}};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <i class="{{item.icon}}" style="font-size:15px;color:{{item.iconColor}};"></i>
+          </div>
+          <span style="font-size:14px;font-weight:700;flex:1;">{{item.label}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </aside>
+
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column;position:relative;">
+
+    <sc-if value="{{isHome}}" hint-placeholder-val="{{true}}">
+<div style="padding:24px;display:flex;flex-direction:column;gap:10px;">
+        <div style="position:relative;height:220px;border-radius:16px;overflow:hidden;">
+          <image-slot id="hero-banner" shape="rect" placeholder="תמונת רקע לדף הבית" style="width:100%;height:100%;"></image-slot>
+          <div style="position:absolute;bottom:16px;right:24px;left:24px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;">
+            <div style="pointer-events:auto;display:flex;align-items:center;gap:8px;background:#FFF9E5;color:#FEC43D;padding:9px 20px;border-radius:16px;font-size:16px;font-weight:700;">
+              <span>בוקר טוב, יצחק</span>
+              <i class="fa-solid fa-sun" style="color:#FEC43D;font-size:16px;"></i>
+            </div>
+            <div style="position:relative;width:340px;pointer-events:auto;">
+              <i class="fa-solid fa-magnifying-glass" style="position:absolute;top:50%;right:14px;transform:translateY(-50%);color:#9aa0b1;font-size:14px;"></i>
+              <input placeholder="חפש תיקיות או מסמכים..." style="width:100%;box-sizing:border-box;background:#fff;border:none;border-radius:999px;padding:11px 40px 11px 16px;font-family:'Assistant',sans-serif;font-size:13.5px;color:#171717;outline:none;box-shadow:0 2px 10px rgba(0,0,0,0.08);">
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:18px;align-items:flex-start;">
+          <div style="flex:1.1;min-width:0;background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:16px;">
+            <div style="font-size:14px;font-weight:700;margin-bottom:12px;">עדכונים</div>
+            <sc-if value="{{hasUpdatesHome}}" hint-placeholder-val="{{true}}">
+            <div style="background:#FAFAFA;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px;">
+              <sc-for list="{{updatesHome}}" as="u" hint-placeholder-count="9">
+                <div style="display:flex;align-items:flex-start;gap:10px;padding:10px;background:#fff;border:1px solid #E9ECEF;border-radius:8px;">
+                  <div style="width:26px;height:26px;border-radius:7px;background:{{u.bg}};display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;">
+                    <i class="{{u.icon}}" style="color:{{u.iconColor}};font-size:12px;"></i>
+                    <sc-if value="{{u.dot}}" hint-placeholder-val="{{false}}">
+                      <span style="position:absolute;top:-2px;left:-2px;width:7px;height:7px;border-radius:50%;background:#e5484d;border:1.5px solid #fff;"></span>
+                    </sc-if>
+                  </div>
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-size:11.5px;color:#3a3a3a;line-height:1.5;">{{u.text}}</div>
+                    <div style="font-size:10.5px;color:#b3b8c4;margin-top:2px;">...ידי לע הלעוה · העש ינפל</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            </sc-if>
+            <sc-if value="{{hasUpdatesHomeEmpty}}" hint-placeholder-val="{{false}}">
+              <div style="background:#FAFAFA;border-radius:8px;padding:30px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;">
+                <i class="fa-solid fa-bell-slash" style="color:#d6dae4;font-size:22px;"></i>
+                <div style="font-size:12px;color:#9aa0b1;text-align:center;">אין עדכונים חדשים</div>
+              </div>
+            </sc-if>
+          </div>
+
+          <div style="flex:2;min-width:0;display:flex;flex-direction:column;gap:18px;">
+            <div style="display:flex;gap:18px;">
+              <div style="flex:1;min-width:0;background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:16px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                  <div style="font-size:14px;font-weight:700;">דוחות יומיים - {{todayLabel}}</div>
+                  <div style="width:32px;height:32px;border-radius:50%;background:#F0F0F0;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <i class="fa-solid fa-chevron-left" style="color:#9aa0b1;font-size:13px;"></i>
+                  </div>
+                </div>
+                <sc-if value="{{hasReportsHome}}" hint-placeholder-val="{{true}}">
+                <div style="background:#FAFAFA;border-radius:8px;padding:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+                  <sc-for list="{{reportsHome}}" as="r" hint-placeholder-count="3">
+                    <div style="min-width:0;background:#fff;border:1px solid #E9ECEF;border-radius:8px;overflow:hidden;">
+                      <div style="height:64px;background:#fff;display:flex;align-items:center;justify-content:center;">
+                        <i class="fa-solid fa-shield-halved" style="color:{{r.iconColor}};font-size:22px;"></i>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:6px;padding:8px 10px;">
+                        <i class="fa-solid fa-download" style="color:#9aa0b1;font-size:12px;flex-shrink:0;"></i>
+                        <div style="font-size:12px;font-weight:700;">{{r.title}}</div>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+                </sc-if>
+                <sc-if value="{{hasReportsHomeEmpty}}" hint-placeholder-val="{{false}}">
+                  <div style="background:#FAFAFA;border-radius:8px;padding:20px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:118px;">
+                    <i class="fa-solid fa-file-lines" style="color:#d6dae4;font-size:22px;"></i>
+                    <div style="font-size:12px;color:#9aa0b1;text-align:center;">אין דוחות להיום</div>
+                  </div>
+                </sc-if>
+              </div>
+
+              <div style="flex:1;min-width:0;background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:16px;">
+                <div style="font-size:15px;font-weight:700;margin-bottom:12px;">מועדפים</div>
+                <sc-if value="{{hasFavorites}}" hint-placeholder-val="{{true}}">
+                  <div style="background:#FAFAFA;border-radius:8px;padding:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+                    <sc-for list="{{favoritesHome}}" as="f" hint-placeholder-count="4">
+                      <div style="min-width:0;background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;text-align:center;min-height:118px;">
+                        <div style="width:56px;height:56px;border-radius:8px;background:{{f.bg}};display:flex;align-items:center;justify-content:center;">
+                          <i class="{{f.icon}}" style="color:{{f.iconColor}};font-size:24px;"></i>
+                        </div>
+                        <div style="font-size:13.5px;font-weight:700;">{{f.title}}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{hasFavoritesEmpty}}" hint-placeholder-val="{{false}}">
+                  <div style="background:#FAFAFA;border-radius:8px;padding:20px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:118px;">
+                    <i class="fa-solid fa-star" style="color:#d6dae4;font-size:22px;"></i>
+                    <div style="font-size:12px;color:#9aa0b1;text-align:center;">אין עדיין מועדפים</div>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+
+            <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:16px;box-sizing:border-box;">
+              <div style="font-size:15px;font-weight:700;margin-bottom:12px;">התראות</div>
+              <div style="background:#FAFAFA;border-radius:8px;padding:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;">
+            <sc-for list="{{alertColumns}}" as="col" hint-placeholder-count="3">
+              <div style="min-width:0;background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:16px;min-height:170px;display:flex;flex-direction:column;">
+                <div style="display:flex;justify-content:flex-start;margin-bottom:10px;">
+                  <span style="font-size: 11px; font-weight: 700; background: {{col.tagBg}}; color: {{col.tagColor}}; padding: 4px 12px; border-radius: 999px; text-align: right">{{col.tag}}</span>
+                </div>
+                <div style="background:#FAFAFA;border-radius:8px;padding:10px;flex:1;">
+                <sc-if value="{{col.hasItems}}" hint-placeholder-val="{{false}}">
+                  <div style="display:flex;flex-direction:column;gap:10px;">
+                    <sc-for list="{{col.items}}" as="it" hint-placeholder-count="2">
+                      <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;">
+                        <div>
+                          <div style="font-size:12.5px;font-weight:700;">{{it.title}}</div>
+                          <div style="font-size:11px;color:#9aa0b1;">{{it.area}}</div>
+                        </div>
+                        <i class="fa-solid fa-chevron-left" style="color:#b3b8c4;font-size:13px;"></i>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{col.empty}}" hint-placeholder-val="{{true}}">
+                  <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px 0; color: #c7cbd6; width: 188px; height: 74px">
+                    <i class="{{emptyStateIconClass}}" style="color:#d6dae4;font-size:26px;"></i>
+                    <div style="font-size:12px;">לא קיימות התראות</div>
+                  </div>
+                </sc-if>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isSubPage}}" hint-placeholder-val="{{false}}">
+      <div style="padding:24px 28px;display:flex;flex-direction:column;gap:18px;flex:1;background:#fff;">
+        <div>
+          <div style="font-size:22px;font-weight:800;margin-bottom:6px;">{{pageTitle}}</div>
+          <sc-if value="{{pageSubtitle}}" hint-placeholder-val="{{true}}">
+            <div style="font-size:13.5px;color:#9aa0b1;">{{pageSubtitle}}</div>
+          </sc-if>
+        </div>
+
+        <sc-if value="{{showToolbar}}" hint-placeholder-val="{{true}}">
+          <div style="display:flex;align-items:center;gap:10px;background:#FAFAFA;border-radius:16px;padding:8px 24px;">
+            <sc-if value="{{isGuides}}" hint-placeholder-val="{{false}}">
+              <div style="display:flex;align-items:center;gap:16px;">
+                <span style="background:#F4AA46;color:#fff;font-size:14px;font-weight:600;padding:8px 14px;border-radius:8px;white-space:nowrap;">איו״ש</span>
+                <span style="font-size:14px;font-weight:600;color:#54595E;white-space:nowrap;">ירדן</span>
+                <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:8px 14px;display:flex;align-items:center;gap:8px;white-space:nowrap;">
+                  <i class="fa-regular fa-star" style="color:#565c6b;font-size:13px;"></i>
+                  <span style="font-size:14px;font-weight:600;color:#54595E;">מסמך מורה נבוכים איו״ש</span>
+                  <i class="fa-solid fa-file-lines" style="color:#565c6b;font-size:13px;"></i>
+                </div>
+              </div>
+            </sc-if>
+            <div style="flex:1;"></div>
+            <sc-if value="{{showViewToggle}}" hint-placeholder-val="{{false}}">
+              <div style="width:38px;height:38px;border:1px solid #E9ECEF;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#fff;">
+                <i class="fa-solid fa-table-cells-large" style="color:#565c6b;font-size:14px;"></i>
+              </div>
+            </sc-if>
+            <sc-if value="{{showNew}}" hint-placeholder-val="{{true}}">
+              <div style="display:flex;align-items:center;gap:6px;background:{{accentColor}};color:#fff;padding:10px 18px;border-radius:8px;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;">
+                <i class="fa-solid fa-plus" style="color:#fff;font-size:12px;"></i>
+                <span>חדש</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{hasFilter}}" hint-placeholder-val="{{false}}">
+              <div style="display:flex;align-items:center;gap:6px;border:1px solid #E9ECEF;border-radius:8px;padding:9px 14px;font-size:13px;font-weight:600;color:#565c6b;cursor:pointer;background:#fff;">
+                <span>{{filterLabel}}</span>
+                <i class="fa-solid fa-filter" style="color:#565c6b;font-size:12px;"></i>
+              </div>
+            </sc-if>
+            <div style="position:relative;flex:1;max-width:420px;">
+              <i class="fa-solid fa-magnifying-glass" style="position:absolute;top:50%;right:14px;transform:translateY(-50%);color:#9aa0b1;font-size:14px;"></i>
+              <input placeholder="{{searchPlaceholder}}" style="width:100%;box-sizing:border-box;background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:10px 40px 10px 14px;font-family:'Assistant',sans-serif;font-size:13px;color:#171717;outline:none;">
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isFolders}}" hint-placeholder-val="{{false}}">
+          <div style="display:flex;flex-direction:column;gap:2px;">
+            <sc-for list="{{folderRows}}" as="fc" hint-placeholder-count="6">
+              <div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:16px 20px;margin-bottom:12px;">
+                <div style="display:flex;gap:10px;">
+                  <i class="fa-solid fa-chevron-down" style="color:#b3b8c4;font-size:13px;"></i>
+                  <i class="fa-solid fa-folder" style="color:{{accentColor}};font-size:14px;"></i>
+                </div>
+                <div style="flex:1;text-align:right;padding:0 16px;">
+                  <div style="font-size:14.5px;font-weight:700;">{{fc.title}}</div>
+                  <div style="font-size:12px;color:#9aa0b1;margin-top:3px;">לורם איפסום או בקיצור ליפסום</div>
+                  <div style="font-size:11.5px;color:#c7cbd6;margin-top:4px;">{{fc.date}} · {{fc.count}} קבצים</div>
+                </div>
+                <div style="width:48px;height:48px;border-radius:8px;background:#ECE7FB;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <i class="fa-solid fa-folder" style="color:#8B5CF6;font-size:20px;"></i>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isFiles}}" hint-placeholder-val="{{false}}">
+          <sc-if value="{{hasFilesEmpty}}" hint-placeholder-val="{{false}}">
+            <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:70px 24px;display:flex;flex-direction:column;align-items:center;gap:16px;">
+              <div style="width:64px;height:64px;border-radius:50%;background:#FDECD8;display:flex;align-items:center;justify-content:center;">
+                <i class="fa-solid fa-folder-open" style="color:#F4AA46;font-size:26px;"></i>
+              </div>
+              <div style="font-size:16px;font-weight:700;color:#171717;">אין קבצים בתיקייה זו</div>
+              <div style="font-size:13px;color:#9aa0b1;max-width:320px;text-align:center;">כשיועלו קבצים לתיקייה זו הם יופיעו כאן.</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{hasFiles}}" hint-placeholder-val="{{true}}">
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;">
+            <sc-for list="{{fileCards}}" as="fl" hint-placeholder-count="10">
+              <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;overflow:hidden;">
+                <div style="background:{{fl.bg}};height:120px;display:flex;align-items:center;justify-content:center;position:relative;">
+                  <i class="{{fl.icon}}" style="color:{{fl.iconColor}};font-size:30px;"></i>
+                  <div style="position:absolute;top:10px;right:10px;display:flex;gap:6px;">
+                    <div style="width:26px;height:26px;border-radius:7px;background:#fff;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-star" style="color:#565c6b;font-size:12px;"></i></div>
+                    <div style="width:26px;height:26px;border-radius:7px;background:#fff;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-download" style="color:#565c6b;font-size:12px;"></i></div>
+                    <div style="width:26px;height:26px;border-radius:7px;background:#fff;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-pen" style="color:#565c6b;font-size:12px;"></i></div>
+                  </div>
+                </div>
+                <div style="padding:12px 14px;">
+                  <div style="font-size:13px;font-weight:700;">{{fl.title}}</div>
+                  <div style="font-size:11px;color:#9aa0b1;margin-top:2px;">לורם איפסום ליפסום</div>
+                  <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#c7cbd6;margin-top:8px;">
+                    <span>{{fl.date}}</span><span>{{fl.type}}</span>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{isApps}}" hint-placeholder-val="{{false}}">
+          <sc-if value="{{hasAppsEmpty}}" hint-placeholder-val="{{false}}">
+            <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:70px 24px;display:flex;flex-direction:column;align-items:center;gap:16px;">
+              <div style="width:64px;height:64px;border-radius:50%;background:#FDECD8;display:flex;align-items:center;justify-content:center;">
+                <i class="fa-solid fa-table-cells-large" style="color:#F4AA46;font-size:26px;"></i>
+              </div>
+              <div style="font-size:16px;font-weight:700;color:#171717;">אין אפליקציות זמינות</div>
+              <div style="font-size:13px;color:#9aa0b1;max-width:320px;text-align:center;">אפליקציות שיחוברו למערכת יופיעו כאן.</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{hasApps}}" hint-placeholder-val="{{true}}">
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;">
+            <sc-for list="{{apps}}" as="a" hint-placeholder-count="13">
+              <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;overflow:hidden;">
+                <div style="background:#FBE4C7;height:120px;display:flex;align-items:center;justify-content:center;">
+                  <i class="fa-solid fa-cube" style="color:#F4AA46;font-size:34px;"></i>
+                </div>
+                <div style="padding:12px 14px;display:flex;align-items:center;justify-content:space-between;">
+                  <div>
+                    <div style="font-size:13px;font-weight:700;">{{a.title}}</div>
+                    <div style="font-size:11px;color:#9aa0b1;margin-top:2px;">הסבר קצר</div>
+                  </div>
+                  <span style="font-size:10px;font-weight:700;background:#FCF0CE;color:#B8860B;padding:3px 8px;border-radius:999px;">תווית</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{isFavorites}}" hint-placeholder-val="{{false}}">
+          <sc-if value="{{hasFavorites}}" hint-placeholder-val="{{true}}">
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;">
+              <sc-for list="{{favoritesFull}}" as="f" hint-placeholder-count="6">
+                <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;overflow:hidden;">
+                  <div style="background:{{f.bg}};height:120px;display:flex;align-items:center;justify-content:center;">
+                    <i class="{{f.icon}}" style="color:{{f.iconColor}};font-size:30px;"></i>
+                  </div>
+                  <div style="padding:12px 14px;">
+                    <div style="font-size:13px;font-weight:700;">{{f.title}}</div>
+                    <div style="font-size:11px;color:#9aa0b1;margin-top:2px;">{{f.type}}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{hasFavoritesEmpty}}" hint-placeholder-val="{{false}}">
+            <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:70px 24px;display:flex;flex-direction:column;align-items:center;gap:16px;">
+              <div style="width:64px;height:64px;border-radius:50%;background:#FDECD8;display:flex;align-items:center;justify-content:center;">
+                <i class="fa-solid fa-star" style="color:#F4AA46;font-size:26px;"></i>
+              </div>
+              <div style="font-size:16px;font-weight:700;color:#171717;">עדיין אין לכם מועדפים</div>
+              <div style="font-size:13px;color:#9aa0b1;max-width:320px;text-align:center;">סמנו תיקיות, דוחות או מסמכים בכוכב כדי למצוא אותם כאן במהירות.</div>
+              <div style="background:#F4AA46;color:#fff;padding:11px 24px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;">עיינו בתיקיות</div>
+            </div>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{isReports}}" hint-placeholder-val="{{false}}">
+          <sc-if value="{{hasReportsEmpty}}" hint-placeholder-val="{{false}}">
+            <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:70px 24px;display:flex;flex-direction:column;align-items:center;gap:16px;">
+              <div style="width:64px;height:64px;border-radius:50%;background:#FDECD8;display:flex;align-items:center;justify-content:center;">
+                <i class="fa-solid fa-file-lines" style="color:#F4AA46;font-size:26px;"></i>
+              </div>
+              <div style="font-size:16px;font-weight:700;color:#171717;">אין דוחות עדיין</div>
+              <div style="font-size:13px;color:#9aa0b1;max-width:320px;text-align:center;">דוחות חדשים שיפורסמו יופיעו כאן.</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{hasReports}}" hint-placeholder-val="{{true}}">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <sc-for list="{{reportsFull}}" as="r" hint-placeholder-count="7">
+              <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
+                <div style="width:42px;height:42px;border-radius:8px;background:#FBE4C7;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <i class="fa-solid fa-shield-halved" style="color:#F4AA46;font-size:18px;"></i>
+                </div>
+                <div style="flex:1;">
+                  <div style="font-size:14px;font-weight:700;">{{r.title}}</div>
+                  <div style="font-size:12px;color:#9aa0b1;margin-top:3px;">לורם איפסום או בקיצור ליפסום</div>
+                </div>
+                <div style="font-size:12px;color:#c7cbd6;white-space:nowrap;">{{r.meta}}</div>
+                <i class="fa-solid fa-chevron-left" style="color:#b3b8c4;font-size:14px;"></i>
+              </div>
+            </sc-for>
+          </div>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{isGuides}}" hint-placeholder-val="{{false}}">
+          <sc-if value="{{hasGuidesEmpty}}" hint-placeholder-val="{{false}}">
+            <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:70px 24px;display:flex;flex-direction:column;align-items:center;gap:16px;">
+              <div style="width:64px;height:64px;border-radius:50%;background:#FDECD8;display:flex;align-items:center;justify-content:center;">
+                <i class="fa-solid fa-book-open" style="color:#F4AA46;font-size:26px;"></i>
+              </div>
+              <div style="font-size:16px;font-weight:700;color:#171717;">אין מדריכים בקטגוריה זו</div>
+              <div style="font-size:13px;color:#9aa0b1;max-width:320px;text-align:center;">מדריכים ונהלים שיפורסמו יופיעו כאן.</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{hasGuides}}" hint-placeholder-val="{{true}}">
+          <div>
+            <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;background:#FAFAFA;border-radius:16px;padding:8px 24px;">
+              <sc-for list="{{categories}}" as="c" hint-placeholder-count="9">
+                <div style="padding:8px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;background:{{c.bg}};color:{{c.color}};">{{c.title}}</div>
+              </sc-for>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;">
+              <sc-for list="{{guideItems}}" as="g" hint-placeholder-count="10">
+                <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;overflow:hidden;position:relative;">
+                  <sc-if value="{{g.isNew}}" hint-placeholder-val="{{false}}">
+                    <span style="position:absolute;top:10px;left:10px;font-size:10px;font-weight:800;color:#fff;background:#E4484D;padding:3px 10px;border-radius:6px;z-index:1;">חדש!</span>
+                  </sc-if>
+                  <div style="background:#f2f2f2;height:120px;"></div>
+                  <div style="padding:12px 14px;">
+                    <div style="display:flex;justify-content:flex-end;margin-bottom:6px;">
+                      <span style="font-size:9.5px;font-weight:700;background:#FCF0CE;color:#B8860B;padding:3px 8px;border-radius:999px;">תווית</span>
+                    </div>
+                    <div style="font-size:12.5px;font-weight:700;line-height:1.4;">{{g.title}}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{isContacts}}" hint-placeholder-val="{{false}}">
+          <sc-if value="{{hasContactsEmpty}}" hint-placeholder-val="{{false}}">
+            <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:70px 24px;display:flex;flex-direction:column;align-items:center;gap:16px;">
+              <div style="width:64px;height:64px;border-radius:50%;background:#FDECD8;display:flex;align-items:center;justify-content:center;">
+                <i class="fa-solid fa-address-book" style="color:#F4AA46;font-size:26px;"></i>
+              </div>
+              <div style="font-size:16px;font-weight:700;color:#171717;">אין אנשי קשר עדיין</div>
+              <div style="font-size:13px;color:#9aa0b1;max-width:320px;text-align:center;">אנשי קשר שיתווספו יופיעו כאן.</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{hasContacts}}" hint-placeholder-val="{{true}}">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+            <sc-for list="{{contacts}}" as="p" hint-placeholder-count="13">
+              <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;">
+                <div style="width:96px;height:96px;border-radius:50%;background:{{p.bg}};display:flex;align-items:center;justify-content:center;">
+                  <i class="fa-solid fa-user" style="color:{{p.iconColor}};font-size:38px;"></i>
+                </div>
+                <div style="font-size:18px;font-weight:600;">איש קשר</div>
+                <div style="display:flex;flex-direction:column;width:100%;gap:4px;">
+                  <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:8px 0;">
+                    <span style="font-size:14px;color:#5D7285;">123-456</span>
+                    <i class="fa-solid fa-phone" style="color:#F4AA46;font-size:14px;"></i>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:8px 0;border-top:1px solid #F3F3F3;">
+                    <span style="font-size:14px;color:#5D7285;">050-1234567</span>
+                    <i class="fa-solid fa-mobile-screen" style="color:#F4AA46;font-size:14px;"></i>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{isCalendar}}" hint-placeholder-val="{{false}}">
+          <div>
+            <div style="display:flex;justify-content:flex-end;margin-bottom:16px;">
+              <div style="display:flex;align-items:center;gap:10px;border:1px solid #E9ECEF;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:700;">
+                <i class="fa-solid fa-calendar-days" style="color:#565c6b;font-size:13px;"></i>
+                <span>{{calMonth}} {{calYear}}</span>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:10px;">
+              <sc-for list="{{weekDays}}" as="wd" hint-placeholder-count="7">
+                <div style="text-align:center;font-size:12px;font-weight:700;color:#9aa0b1;padding-bottom:8px;">{{wd}}</div>
+              </sc-for>
+              <sc-for list="{{calendarDays}}" as="d" hint-placeholder-count="35">
+                <div style="aspect-ratio:1;border:1px solid #f0f0f0;border-radius:8px;padding:8px;font-size:12px;color:{{d.color}};background:{{d.bg}};">{{d.num}}</div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isUpdatesFull}}" hint-placeholder-val="{{false}}">
+          <div>
+            <div style="background:#fafafa;border:1px solid #E9ECEF;border-radius:8px;padding:16px;margin-bottom:20px;">
+              <textarea placeholder="תוכן..." style="width:100%;box-sizing:border-box;border:none;background:transparent;font-family:'Assistant',sans-serif;font-size:13.5px;resize:none;height:44px;outline:none;"></textarea>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div style="display:flex;align-items:center;gap:6px;border:1px solid #E9ECEF;background:#fff;border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:600;color:#565c6b;">
+                  <span>אזור</span><i class="fa-solid fa-chevron-down" style="color:#565c6b;font-size:10px;"></i>
+                </div>
+                <div style="background:{{accentColor}};color:#fff;padding:9px 22px;border-radius:8px;font-size:13px;font-weight:700;">פרסם</div>
+              </div>
+            </div>
+            <sc-if value="{{hasUpdatesFullEmpty}}" hint-placeholder-val="{{false}}">
+              <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:70px 24px;display:flex;flex-direction:column;align-items:center;gap:16px;">
+                <div style="width:64px;height:64px;border-radius:50%;background:#FDECD8;display:flex;align-items:center;justify-content:center;">
+                  <i class="fa-solid fa-bell-slash" style="color:#F4AA46;font-size:26px;"></i>
+                </div>
+                <div style="font-size:16px;font-weight:700;color:#171717;">אין עדכונים חדשים</div>
+                <div style="font-size:13px;color:#9aa0b1;max-width:320px;text-align:center;">עדכונים חדשים שיפורסמו יופיעו כאן.</div>
+              </div>
+            </sc-if>
+            <sc-if value="{{hasUpdatesFull}}" hint-placeholder-val="{{true}}">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <sc-for list="{{updatesFull}}" as="u" hint-placeholder-count="9">
+                <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
+                  <sc-if value="{{u.pinned}}" hint-placeholder-val="{{false}}">
+                    <i class="fa-solid fa-thumbtack" style="color:#E4484D;font-size:14px;flex-shrink:0;"></i>
+                  </sc-if>
+                  <sc-if value="{{u.unpinned}}" hint-placeholder-val="{{true}}">
+                    <i class="fa-solid fa-thumbtack" style="color:#d6dae4;font-size:14px;flex-shrink:0;"></i>
+                  </sc-if>
+                  <div style="flex:1;">
+                    <div style="font-size:12.5px;color:#3a3a3a;line-height:1.6;">{{u.text}}</div>
+                    <div style="font-size:11px;color:#c7cbd6;margin-top:4px;">...ידי לע הלעוה · העש ינפל</div>
+                  </div>
+                  <div style="width:34px;height:34px;border-radius:9px;background:{{u.bg}};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <i class="{{u.icon}}" style="color:{{u.iconColor}};font-size:15px;"></i>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isSettings}}" hint-placeholder-val="{{false}}">
+          <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;overflow:hidden;">
+            <div style="display:grid;grid-template-columns:1.6fr repeat(10,1fr);padding:16px 20px;background:#fafafa;font-size:12px;font-weight:700;color:#9aa0b1;">
+              <div style="text-align:right;">שם</div>
+              <sc-for list="{{permCols}}" as="pc" hint-placeholder-count="10">
+                <div style="text-align:center;">כותרת</div>
+              </sc-for>
+            </div>
+            <sc-for list="{{users}}" as="us" hint-placeholder-count="7">
+              <div style="display:grid;grid-template-columns:1.6fr repeat(10,1fr);align-items:center;padding:14px 20px;border-top:1px solid #f3f3f3;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div style="width:30px;height:30px;border-radius:50%;background:#EAF4DC;flex-shrink:0;"></div>
+                  <span style="font-size:13px;font-weight:600;">שם</span>
+                </div>
+                <sc-for list="{{permCols}}" as="pc" hint-placeholder-count="10">
+                  <div style="text-align:center;font-size:12px;color:{{pc.color}};font-weight:600;">{{pc.label}}</div>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+      </div>
+
+      <div style="position:absolute;bottom:20px;left:24px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E9ECEF;border-radius:999px;padding:6px 14px 6px 6px;box-shadow:0 4px 14px rgba(0,0,0,0.06);">
+        <span style="font-size:12px;font-weight:600;color:#565c6b;">שם אחראי התוכן</span>
+        <div style="width:24px;height:24px;border-radius:50%;background:#3B82F6;display:flex;align-items:center;justify-content:center;">
+          <i class="fa-solid fa-comment-dots" style="color:#fff;font-size:11px;"></i>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accentColor&quot;: {&quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#F4AA46&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;options&quot;: [&quot;#F4AA46&quot;, &quot;#4A90D9&quot;, &quot;#34A263&quot;, &quot;#8B5CF6&quot;]}, &quot;emptyStateIcon&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;fa-inbox&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;options&quot;: [&quot;fa-inbox&quot;, &quot;fa-bell-slash&quot;, &quot;fa-folder-open&quot;, &quot;fa-calendar-xmark&quot;, &quot;fa-circle-check&quot;], &quot;section&quot;: &quot;Empty states&quot;}, &quot;showEmptyStates&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Empty states&quot;}}">
+class Component extends DCLogic {
+  state = { screen: 'home' };
+
+  icons = {
+    home: 'fa-solid fa-house', star: 'fa-solid fa-star', box: 'fa-solid fa-table-cells-large',
+    swords: 'fa-solid fa-chart-line', shield: 'fa-solid fa-shield-halved', book: 'fa-solid fa-book',
+    folder: 'fa-solid fa-folder', calendar: 'fa-solid fa-calendar-days', contact: 'fa-solid fa-address-book',
+    bell: 'fa-solid fa-bell', settings: 'fa-solid fa-gear', chat: 'fa-solid fa-comment-dots',
+    file: 'fa-solid fa-file', pdf: 'fa-solid fa-file-pdf', excel: 'fa-solid fa-file-excel',
+    word: 'fa-solid fa-file-word', image: 'fa-solid fa-file-image', video: 'fa-solid fa-file-video',
+    facebook: 'fa-brands fa-facebook',
+  };
+
+  colorSet = [
+    { bg: '#FBE0E0', iconColor: '#E85D75' }, { bg: '#ECE7FB', iconColor: '#8B5CF6' },
+    { bg: '#DCEEFB', iconColor: '#4A90D9' }, { bg: '#DFF3E7', iconColor: '#34A263' },
+    { bg: '#FCF0CE', iconColor: '#D9A63A' }, { bg: '#D9F0EF', iconColor: '#3FAFAF' },
+  ];
+  pick(i) { return this.colorSet[i % this.colorSet.length]; }
+
+  go(id) { return () => this.setState({ screen: id }); }
+
+  navRow(id, label, icon, active, hasChevron) {
+    return { id, label, icon, onClick: this.go(id), active,
+      bg: active ? '#FDECD8' : '#ffffff', color: active ? '#F4AA46' : '#5D7285',
+      iconBg: 'transparent', iconColor: active ? '#F4AA46' : '#5D7285' };
+  }
+
+  renderVals() {
+    const accentColor = this.props.accentColor ?? '#F4AA46';
+    const emptyStateIcon = this.props.emptyStateIcon ?? 'fa-inbox';
+    const s = this.state.screen;
+    const I = this.icons;
+
+    const topNav = [
+      this.navRow('home', 'בית', I.home, s === 'home'),
+      this.navRow('favorites', 'מועדפים', I.star, s === 'favorites'),
+      this.navRow('apps', 'אפליקציות', I.box, s === 'apps'),
+    ];
+    const groupNav = [
+      this.navRow('reports', 'דוחות', I.swords, s === 'reports'),
+      this.navRow('knowledge', 'ידע מבצעי', I.shield, s === 'knowledge'),
+      this.navRow('guides', 'מדריכים', I.book, s === 'guides'),
+      this.navRow('folders', 'תיקיות', I.folder, s === 'folders'),
+    ];
+    const bottomNav = [
+      this.navRow('calendar', 'לוח שנה', I.calendar, s === 'calendar'),
+      this.navRow('contacts', 'אנשי קשר', I.contact, s === 'contacts'),
+      this.navRow('updates', 'עדכונים', I.bell, s === 'updates'),
+    ];
+    const footerNav = [
+      this.navRow('settings', 'הגדרות', I.settings, s === 'settings'),
+      this.navRow('contact-create', 'יצירת קשר', I.chat, false),
+    ];
+
+    const isHome = s === 'home';
+    const isSubPage = !isHome;
+
+    const titles = {
+      folders: ['תיקיות', 'לורם איפסום או בקיצור ליפסום, הוא מלל מקובל וחסר משמעות המשמש "ממלא מקום" בעת עריכה.'],
+      apps: ['אפליקציות', 'לורם איפסום או בקיצור ליפסום, הוא מלל מקובל וחסר משמעות המשמש "ממלא מקום" בעת עריכה.'],
+      favorites: ['מועדפים', 'לורם איפסום או בקיצור ליפסום, הוא מלל מקובל וחסר משמעות המשמש "ממלא מקום" בעת עריכה.'],
+      reports: ['דוחות', 'לורם איפסום או בקיצור ליפסום, הוא מלל מקובל וחסר משמעות המשמש "ממלא מקום" בעת עריכה.'],
+      guides: ['מורה נבוכים', 'לורם איפסום או בקיצור ליפסום, הוא מלל מקובל וחסר משמעות המשמש "ממלא מקום" בעת עריכה.'],
+      contacts: ['דרכי קשר', ''],
+      calendar: ['לוח שנה', 'לורם איפסום או בקיצור ליפסום, הוא מלל מקובל וחסר משמעות המשמש "ממלא מקום" בעת עריכה.'],
+      updates: ['עדכונים', 'לורם איפסום או בקיצור ליפסום, הוא מלל מקובל וחסר משמעות המשמש "ממלא מקום" בעת עריכה.'],
+      settings: ['הגדרות', 'לורם איפסום או בקיצור ליפסום, הוא מלל מקובל וחסר משמעות המשמש "ממלא מקום" בעת עריכה.'],
+      knowledge: ['ידע מבצעי', 'לורם איפסום או בקיצור ליפסום, הוא מלל מקובל וחסר משמעות המשמש "ממלא מקום" בעת עריכה.'],
+      contact_create: ['יצירת קשר', ''],
+    };
+    const t = titles[s] || ['', ''];
+    const pageTitle = t[0];
+    const pageSubtitle = t[1];
+
+    const favIcons = [I.folder, I.file, I.book, I.file, I.folder, I.box];
+    const favNames = ['פרויקט אלפא', 'נהלי בטיחות', 'מדריך מכירות', 'תבנית דוח', 'ארכיון 2025', 'פורטל שכר'];
+    const favoritesFull = favNames.map((n, i) => ({ title: n, type: 'סוג', icon: favIcons[i], ...this.pick(i) }));
+
+    const favoritesHome = [
+      { title: 'דוחות', icon: I.swords, bg: '#FDECD8', iconColor: accentColor },
+      { title: 'מועדפים', icon: I.star, bg: '#FDECD8', iconColor: accentColor },
+      { title: 'אנשי קשר', icon: I.contact, bg: '#DCEEFB', iconColor: '#4A90D9' },
+      { title: 'תיקיות', icon: I.folder, bg: '#DCEEFB', iconColor: '#4A90D9' },
+    ];
+
+    const reportsHome = [
+      { title: 'פיקוד מרכז' }, { title: 'פיקוד מרכז' }, { title: 'פיקוד מרכז' },
+    ].map((r, i) => ({ ...r, ...this.pick(i) }));
+    const reportsFull = ['פיקוד מרכז', 'דוח מכירות רבעוני', 'דוח נוכחות עובדים', 'סיכום פעילות שבועי', 'דוח שירות לקוחות', 'ניתוח תקציב Q1', 'דוח תפעול מחסן']
+      .map(title => ({ title, meta: '11 במרץ 2026' }));
+
+    const updatesHome = new Array(9).fill(0).map((_, i) => {
+      const set = [
+        { icon: I.bell, ...this.colorSet[4], dot: true },
+        { icon: I.excel, ...this.colorSet[3], dot: true },
+        { icon: I.facebook, ...this.colorSet[2], dot: true },
+        { icon: I.word, ...this.colorSet[2], dot: false },
+        { icon: I.bell, ...this.colorSet[4], dot: false },
+        { icon: I.file, ...this.colorSet[4], dot: false },
+        { icon: I.shield, ...this.colorSet[3], dot: false },
+        { icon: I.bell, ...this.colorSet[4], dot: false },
+        { icon: I.file, ...this.colorSet[4], dot: false },
+      ][i];
+      return { ...set, text: 'לורם איפסום או בקיצור ליפסום, הוא מלל מקובל וחסר משמעות המשמש "ממלא מקום" בעת עריכה.' };
+    });
+    const updatesFull = updatesHome.map((u, i) => ({ ...u, pinned: i === 0, unpinned: i !== 0 }));
+
+    const showEmpty = !!this.props.showEmptyStates;
+    const alertColumns = showEmpty ? [
+      { tag: 'תווית', tagBg: '#FCF0CE', tagColor: '#B8860B', hasItems: false, empty: true },
+      { tag: 'תווית', tagBg: '#DCEEFB', tagColor: '#2E6DA4', hasItems: false, empty: true },
+      { tag: 'תווית', tagBg: '#FBE0E5', tagColor: '#D1466F', hasItems: false, empty: true },
+    ] : [
+      { tag: 'תווית', tagBg: '#FCF0CE', tagColor: '#B8860B', hasItems: true, empty: false,
+        items: [{ title: 'כותרת', area: 'אזור' }, { title: 'כותרת', area: 'אזור' }, { title: 'כותרת', area: 'אזור' }] },
+      { tag: 'תווית', tagBg: '#DCEEFB', tagColor: '#2E6DA4', hasItems: true, empty: false,
+        items: [{ title: 'כותרת', area: 'אזור' }, { title: 'כותרת', area: 'אזור' }] },
+      { tag: 'תווית', tagBg: '#FBE0E5', tagColor: '#D1466F', hasItems: false, empty: true },
+    ];
+
+    const folderRows = [
+      { title: 'איוש', count: '15', date: '11 במרץ 2026' },
+      { title: 'ירדן', count: '100', date: '11 במרץ 2026' },
+      { title: 'פרויקטים', count: '24', date: '11 במרץ 2026' },
+      { title: 'משאבי אנוש', count: '12', date: '9 במרץ 2026' },
+    ];
+
+    const fileIconSet = [
+      { icon: I.pdf, bg: '#FBE0E0', iconColor: '#E85D75', type: 'PDF' },
+      { icon: I.image, bg: '#FCF0CE', iconColor: '#D9A63A', type: 'מצגת' },
+      { icon: I.folder, bg: '#ECE7FB', iconColor: '#8B5CF6', type: '15 קבצים' },
+      { icon: I.folder, bg: '#ECE7FB', iconColor: '#8B5CF6', type: '15 קבצים' },
+      { icon: I.folder, bg: '#ECE7FB', iconColor: '#8B5CF6', type: '15 קבצים' },
+      { icon: I.file, bg: '#FDECD8', iconColor: '#F4AA46', type: 'PDF' },
+      { icon: I.video, bg: '#D9F0EF', iconColor: '#3FAFAF', type: 'Word' },
+      { icon: I.word, bg: '#DCEEFB', iconColor: '#4A90D9', type: 'Word' },
+      { icon: I.excel, bg: '#DFF3E7', iconColor: '#34A263', type: 'טבלה' },
+      { icon: I.image, bg: '#FCF0CE', iconColor: '#D9A63A', type: '15 קבצים' },
+    ];
+    const fileCards = fileIconSet.map((f, i) => ({ ...f, title: 'כותרת', date: '11 במרץ 2026' }));
+
+    const appNames = ['פורטל שכר', 'מערכת נוכחות', 'ניהול משימות', 'תיאום פגישות', 'ספריית נהלים', 'מוקד תמיכה', 'ניהול רכש', 'דוחות BI', 'מערכת CRM', 'ניהול רכב', 'תיק אישי', 'הדרכות', 'סקרים'];
+    const apps = appNames.map(title => ({ title }));
+
+    const categoryNames = ['קטגוריה', 'קטגוריה', 'קטגוריה', 'קטגוריה', 'קטגוריה', 'קטגוריה', 'קטגוריה', 'קטגוריה', 'קטגוריה'];
+    const categories = categoryNames.map((c, i) => ({ title: c, bg: i === 0 ? accentColor : '#f4f4f4', color: i === 0 ? '#fff' : '#565c6b' }));
+    const guideItems = new Array(10).fill(0).map((_, i) => ({ title: 'כותרת | לורם איפסום או בקיצור ליפסום', isNew: i < 5 }));
+
+    const contacts = new Array(13).fill(0).map((_, i) => this.pick(i));
+
+    const weekDays = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'];
+    const calendarDays = new Array(35).fill(0).map((_, i) => {
+      const num = i - 2;
+      const inMonth = num >= 1 && num <= 30;
+      return { num: inMonth ? num : '', color: inMonth ? '#171717' : '#e0e0e0', bg: inMonth ? '#fff' : '#fafafa' };
+    });
+
+    const permCols = new Array(10).fill(0).map((_, i) => ({}));
+    const permLabels = ['הכל', 'הכל', 'הכל', 'הכל', 'עריכה', 'עריכה', 'עריכה', 'עריכה', 'עריכה', 'עריכה'];
+    const users = new Array(7).fill(0);
+    const permColsWithLabels = permLabels.map(l => ({ label: l, color: l === 'הכל' ? '#565c6b' : accentColor }));
+
+    return {
+      accentColor,
+      emptyStateIconClass: 'fa-solid ' + emptyStateIcon,
+      isHome, isSubPage,
+      topNav, groupNav, bottomNav, footerNav,
+      pageTitle, pageSubtitle,
+      todayLabel: '11 במרץ 2026',
+      favoritesHome, favoritesFull, reportsHome, reportsFull, updatesHome, updatesFull, alertColumns,
+      folderRows, fileCards, apps, categories, guideItems, contacts,
+      weekDays, calendarDays, calMonth: 'אפריל', calYear: '2026',
+      permCols: permColsWithLabels, users,
+      showToolbar: s !== 'contact-create' && s !== 'knowledge',
+      searchPlaceholder: s === 'contacts' ? 'חפש איש קשר...' : s === 'apps' ? 'חפש אפליקציה...' : s === 'settings' ? 'חפש שם משתמש...' : 'חפש תיקיות או מסמכים...',
+      hasFilter: s === 'settings' || s === 'guides',
+      filterLabel: s === 'settings' ? 'סנן לפי הרשאות' : 'סינון',
+      showNew: !['contacts', 'settings', 'calendar', 'updates'].includes(s),
+      showViewToggle: s === 'folders',
+      isFolders: s === 'folders' && false,
+      isFiles: s === 'folders',
+      isApps: s === 'apps',
+      isFavorites: s === 'favorites',
+      hasFavorites: !showEmpty,
+      hasFavoritesEmpty: showEmpty,
+      hasReportsHome: !showEmpty,
+      hasReportsHomeEmpty: showEmpty,
+      hasUpdatesHome: !showEmpty,
+      hasUpdatesHomeEmpty: showEmpty,
+      isReports: s === 'reports',
+      isGuides: s === 'guides',
+      isGuidesToolbar: s === 'guides',
+      isContacts: s === 'contacts',
+      isCalendar: s === 'calendar',
+      isUpdatesFull: s === 'updates',
+      isSettings: s === 'settings',
+      hasFiles: !showEmpty,
+      hasFilesEmpty: showEmpty,
+      hasApps: !showEmpty,
+      hasAppsEmpty: showEmpty,
+      hasReports: !showEmpty,
+      hasReportsEmpty: showEmpty,
+      hasGuides: !showEmpty,
+      hasGuidesEmpty: showEmpty,
+      hasContacts: !showEmpty,
+      hasContactsEmpty: showEmpty,
+      hasUpdatesFull: !showEmpty,
+      hasUpdatesFullEmpty: showEmpty,
+    };
+  }
+}
+</script>
+</body>
+</html>

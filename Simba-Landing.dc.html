@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="./image-slot.js"></script>
+<style>
+  body{margin:0;}
+  a{color:#F4AA46;text-decoration:none;}
+  a:hover{text-decoration:underline;}
+</style>
+</helmet>
+<div dir="rtl" style="direction:rtl;font-family:'Assistant',sans-serif;color:#171717;background:#fff;">
+
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:20px 48px;">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span style="font-size:20px;font-weight:800;color:#374151;">סימבה</span>
+      <div style="width:28px;height:28px;border-radius:50%;background:#374151;display:flex;align-items:center;justify-content:center;">
+        <i class="fa-solid fa-shield-halved" style="color:#fff;font-size:13px;"></i>
+      </div>
+    </div>
+    <nav style="display:flex;gap:32px;">
+      <a href="#contact" style="color:#374151;font-size:14px;font-weight:600;">צור קשר</a>
+      <a href="#security" style="color:#374151;font-size:14px;font-weight:600;">אבטחה</a>
+      <a href="#benefits" style="color:#374151;font-size:14px;font-weight:600;">יתרונות</a>
+      <a href="#capabilities" style="color:#374151;font-size:14px;font-weight:600;">יכולות המערכת</a>
+    </nav>
+    
+  </header>
+
+  
+
+  <section style="padding:64px 48px;text-align:center;background:#fff;">
+    <img src="./assets/pakmazone-lion-logo.png" alt="סימבה" style="width:96px;height:96px;margin:0 auto 22px;display:block;">
+    <h1 style="font-size: 40px; font-weight: 800; line-height: 1.4; margin: 0 0 20px; text-transform: none">
+      כל הידע המבצעי שלכם, <span style="color: rgb(244, 170, 70);">במקום אחד&nbsp;</span><span style="color: rgb(244, 170, 70);">מאובטח</span>
+    </h1><p style="max-width:700px;margin:0 auto 30px;font-size:15px;line-height:1.9;color:#5D7285;">
+      <b style="color:#171717;">סימבה</b> היא מערכת לניהול ידע מבצעי, המרכזת עבור חוקרים ואנשי צוות את כל המידע התפעולי והמודיעיני הנדרש
+      לעבודה היומיומית - מדוחות שטח ועדכונים בזמן אמת ועד נהלים, מדריכים ואנשי קשר. הממשק הפשוט ונגיש
+      מאפשר לכל משתמש למצוא בדיוק את מה שהוא צריך, תוך שהוא צריך את זה, מכל מקום ובכל מכשיר.
+    </p>
+    <div style="display:flex;justify-content:center;gap:14px;">
+      <div style="background:#F4AA46;color:#fff;padding:13px 28px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;">כניסה למערכת</div>
+    </div>
+  </section><section id="capabilities" style="padding:70px 48px;text-align:center;background:#FAFAFA;">
+    <span style="display: inline-block; background: #FDECD8; color: #F4AA46; font-size: 13px; font-weight: 700; padding: 7px 16px; border-radius: 999px; margin-bottom: 16px">יכולות המערכת</span>
+    <h2 style="font-size:28px;font-weight:800;margin:0 0 10px;">כל מה שצריך, במקום אחד</h2>
+    <p style="color:#9aa0b1;font-size:14px;margin:0 0 40px;">שישה מרכיבי ליבה שהופכים את העבודה היומיומית לפשוטה, מהירה ומסודרת.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:0 auto;">
+      <sc-for list="{{capabilities}}" as="c" hint-placeholder-count="6">
+        <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:26px;text-align:right;">
+          <div style="width:44px;height:44px;border-radius:8px;background:{{c.bg}};display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+            <i class="{{c.icon}}" style="color:{{c.iconColor}};font-size:19px;"></i>
+          </div>
+          <div style="font-size:16px;font-weight:700;margin-bottom:8px;">{{c.title}}</div>
+          <div style="font-size:13px;color:#5D7285;line-height:1.7;">{{c.desc}}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="benefits" style="background:#fff;padding:70px 48px;text-align:center;">
+    <span style="display: inline-block; background: #FDECD8; color: #F4AA46; font-size: 13px; font-weight: 700; padding: 7px 16px; border-radius: 999px; margin-bottom: 16px">יתרונות לחוקר מודיעין</span>
+    <h2 style="font-size:28px;font-weight:800;margin:0 0 10px;">נבנתה סביב צרכי חוקר</h2>
+    <p style="color:#9aa0b1;font-size:14px;margin:0 0 40px;">כל פרט במחשק תוכנן כדי להסוך זמן ולתת ביטחון מלא בנתונים.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:820px;margin:0 auto;">
+      <sc-for list="{{benefits}}" as="b" hint-placeholder-count="4">
+        <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:22px;display:flex;gap:14px;align-items:flex-start;text-align:right;">
+          <div style="width:38px;height:38px;border-radius:50%;background:{{b.bg}};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <i class="{{b.icon}}" style="color:{{b.iconColor}};font-size:15px;"></i>
+          </div>
+          <div>
+            <div style="font-size:15px;font-weight:700;margin-bottom:6px;">{{b.title}}</div>
+            <div style="font-size:12.5px;color:#5D7285;line-height:1.7;">{{b.desc}}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="security" style="padding: 70px 48px; text-align: center; background-color: #FAFAFA">
+    <span style="display: inline-block; background: #FDECD8; color: #F4AA46; font-size: 13px; font-weight: 700; padding: 7px 16px; border-radius: 999px; margin-bottom: 16px">אבטחה</span>
+    <h2 style="font-size:28px;font-weight:800;margin:0 0 10px;">אבטחת מידע ברמה הגבוהה ביותר</h2>
+    <p style="color:#5D7285;font-size:14px;margin:0 0 40px;">המערכת נבנתה מהיסוד עם דגש על הגנת מידע רגיש והרשאות מדויקות.</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1100px;margin:0 auto;">
+      <sc-for list="{{security}}" as="s" hint-placeholder-count="4">
+        <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:22px;text-align:right;">
+          <div style="width:40px;height:40px;border-radius:8px;background:{{s.bg}};display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
+            <i class="{{s.icon}}" style="color:{{s.iconColor}};font-size:16px;"></i>
+          </div>
+          <div style="font-size:14.5px;font-weight:700;margin-bottom:6px;">{{s.title}}</div>
+          <div style="font-size:12px;color:#5D7285;line-height:1.7;">{{s.desc}}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="examples" style="padding: 70px 48px; text-align: center; background-color: #FFFFFF">
+    <span style="display:inline-block;background:#FDECD8;color:#F4AA46;font-size:13px;font-weight:700;padding:7px 16px;border-radius:999px;margin-bottom:16px;">דוגמאות שימוש</span>
+    <h2 style="font-size:28px;font-weight:800;margin:0 0 10px;">כל ארגון מתאים את המערכת לעצמו</h2>
+    <p style="color:#9aa0b1;font-size:14px;margin:0 0 40px;">כמה דוגמאות לאופן שבו ארגונים שונים מגדירים ומשתמשים בסימבה.</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1300px;margin:0 auto;">
+      <sc-for list="{{examples}}" as="ex" hint-placeholder-count="4">
+        <div style="display:block;background:#fff;border:1px solid #E9ECEF;border-radius:8px;overflow:hidden;text-align:right;color:#171717;">
+          <image-slot id="example-{{ex.id}}" shape="rect" placeholder="דף בית של סימבה" style="width:100%;height:160px;"></image-slot>
+          <div style="padding:18px;">
+            <div style="font-size:15px;font-weight:700;">{{ex.title}}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="contact" style="padding: 70px 48px; text-align: center; background-color: #FAFAFA">
+    <span style="display: inline-block; background: #FDECD8; color: #F4AA46; font-size: 13px; font-weight: 700; padding: 7px 16px; border-radius: 999px; margin-bottom: 16px">צור קשר</span>
+    <h2 style="font-size:28px;font-weight:800;margin:0 0 10px;">נשמח לשמוע מכם</h2>
+    <p style="color:#5D7285;font-size:14px;margin:0 0 40px;">שאלות, בקשות או פנייה כללית - נחזור אליכם בהקדם.</p>
+    <div style="max-width:900px;margin:0 auto;background:#fff;border:1px solid #E9ECEF;border-radius:16px;padding:40px;">
+      <div style="width:80px;height:80px;border-radius:50%;background:#FDECD8;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+        <i class="fa-solid fa-circle-question" style="color:#F4AA46;font-size:32px;"></i>
+      </div>
+      <div style="font-size:20px;font-weight:800;margin-bottom:6px;">מוזמנים לפנות אלינו!</div>
+      <div style="font-size:13.5px;color:#5D7285;margin-bottom:24px;">צוות פיתוח ופרודקט הסימבה</div>
+      <div style="display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap;">
+        <span style="font-size:15px;font-weight:700;color:#374151;">קבוצה</span>
+        <span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#374151;"><span style="width:32px;height:32px;border-radius:8px;background:#DCEEFB;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-comment" style="color:#4A90D9;font-size:14px;"></i></span>932-82743</span>
+        <span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#374151;"><span style="width:32px;height:32px;border-radius:8px;background:#DFF3E7;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-mobile-screen" style="color:#34A263;font-size:14px;"></i></span>342-2349</span>
+        <span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#374151;"><span style="width:32px;height:32px;border-radius:8px;background:#FBE0E0;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-phone" style="color:#E85D75;font-size:14px;"></i></span>054-5551234</span>
+      </div>
+    </div>
+  </section>
+
+  <footer style="display:flex;align-items:center;justify-content:space-between;padding:24px 48px;border-top:1px solid #E9ECEF;">
+    <span style="font-size:12.5px;color:#9aa0b1;"><br></span>
+    <nav style="display:flex;gap:24px;">
+      <a href="#contact" style="color:#5D7285;font-size:12.5px;font-weight:600;">צור קשר</a>
+      <a href="#security" style="color:#5D7285;font-size:12.5px;font-weight:600;">אבטחה</a>
+      <a href="#benefits" style="color:#5D7285;font-size:12.5px;font-weight:600;">יתרונות</a>
+      <a href="#capabilities" style="color:#5D7285;font-size:12.5px;font-weight:600;">יכולות</a>
+    </nav>
+    <span style="font-size:16px;font-weight:800;color:#374151;">סימבה</span>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = '#F4AA46';
+    return {
+      examples: [
+        { id: 1, title: 'פיקוד' },
+        { id: 2, title: 'אוגדה ' },
+        { id: 3, title: 'אוגדה' },
+        { id: 4, title: 'אוגדה' },
+      ],
+      capabilities: [
+        { title: 'מדריכים ונהלים', desc: 'גישה מיידית לנהלים, מדריכים והנחיות עבודה מעודכנות, בכל רגע נתון.', icon: 'fa-solid fa-book-open', bg: '#DFF3E7', iconColor: '#34A263' },
+        { title: 'ידע מבצעי', desc: 'מאגר ידע מרכזי מעודכן, עם כל המידע המבצעי הרלוונטי לעבודות היצוות במקום אחד.', icon: 'fa-solid fa-shield-halved', bg: '#DCEEFB', iconColor: '#4A90D9' },
+        { title: 'דוחות יומיים', desc: 'ריכוז וניתוח דוחות שטח ומבצעיים בזמן אמת, עם אפשרויות סינון וחיפוש מהירות.', icon: 'fa-solid fa-file-lines', bg: '#FDECD8', iconColor: accent },
+        { title: 'עדכונים והתראות', desc: 'התראות בזמן אמת על כל עדכון, ממסמך חדש או שינוי הרלוונטי אליכם.', icon: 'fa-solid fa-bell', bg: '#DCEEFB', iconColor: '#4A90D9' },
+        { title: 'לוח שנה ותזכורות', desc: 'מעקב אחר אירועים, מועדים ומשימות בלוח שנה מרכזי אחד לכל הצוות.', icon: 'fa-solid fa-calendar-days', bg: '#FDECD8', iconColor: accent },
+        { title: 'תיקיות ומסמכים', desc: 'ארגון, שיתוף וניהול תיקיות ומסמכים בצורה מסודרת, נגישה ומאובטחת.', icon: 'fa-solid fa-folder', bg: '#FBE0E0', iconColor: '#E85D75' },
+      ],
+      benefits: [
+        { title: 'מידע מדויק ומעודכן', desc: 'נתונים מאומתים ומתעדכנים בזמן אמת, לתמיכה בקבלת החלטות מושכלת ומהירה.', icon: 'fa-solid fa-check', bg: '#DCEEFB', iconColor: '#4A90D9' },
+        { title: 'חיסכון משמעותי בזמן', desc: 'כל המידע הנדרש נגיש במקום אחד, ללא צורך לחפש במספר מערכות ומקורות שונים.', icon: 'fa-solid fa-clock', bg: '#FCF0CE', iconColor: '#D9A63A' },
+        { title: 'שיתוף פעולה יעיל', desc: 'עבודת צוות משותפת, עם שיתוף מהיר של דוחות, תיקיות ואנשי קשר בין חברי הצוות.', icon: 'fa-solid fa-users', bg: '#FBE0E0', iconColor: '#E85D75' },
+        { title: 'נגישות מלאה מכל מקום', desc: 'עבודה נוחה מהמשרד, מהשטח או מכל מכשיר נייד, בכל מקום ולא עת שעה וללא הגבלה.', icon: 'fa-solid fa-globe', bg: '#DFF3E7', iconColor: '#34A263' },
+      ],
+      security: [
+        { title: 'עמידה בתקני אבטחת מידע', desc: 'תשתית מאובטחת התואמת לדרישות אבטחת מידע ברמה הארגונית והממשלתית.', icon: 'fa-solid fa-shield-halved', bg: '#FDECD8', iconColor: accent },
+        { title: 'אימות דו-שלבי', desc: 'שכבת הגנה נוספת על ההתחברות, המחייבת אימות זהות בשני שלבים בכל כניסה.', icon: 'fa-solid fa-key', bg: '#DFF3E7', iconColor: '#34A263' },
+        { title: 'בקרת הרשאות מתקדמת', desc: 'ניהול רמות הרשאה לפי תפקיד וצוות, כך שכל משתמש רואה רק את הרלוונטי עבורו.', icon: 'fa-solid fa-user-lock', bg: '#DCEEFB', iconColor: '#4A90D9' },
+        { title: 'הצפנה מקצה לקצה', desc: 'כל המידע מוצפן בהעברה ובאחסון, בהתאם לתקנים המחמירים ביותר בתעשייה.', icon: 'fa-solid fa-lock', bg: '#FDECD8', iconColor: accent },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
