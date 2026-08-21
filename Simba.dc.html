@@ -8,14 +8,30 @@
 <body>
 <x-dc>
 <helmet>
+<title>סימבה — מערכת ניהול ידע מבצעי</title>
+<meta name="description" content="מערכת סימבה לניהול ידע מבצעי, ריכוז דוחות, מדריכים, עדכונים ואנשי קשר במקום אחד מאובטח.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23374151'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23F4AA46'%3E%F0%9F%A6%81%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script src="./image-slot.js"></script>
 <style>
   body{margin:0;}
+  html{scroll-behavior:smooth;}
   a{color:{{accentColor}};text-decoration:none;}
   a:hover{text-decoration:underline;}
+  .nav-item{transition:background-color .15s ease,color .15s ease;}
+  .nav-item:hover{background:#FAFAFA !important;}
+  .card{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;}
+  .card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(23,23,23,0.07);border-color:#dfe2e8;}
+  .row-hover{transition:background-color .15s ease;}
+  .row-hover:hover{background:#FAFAFA;}
+  .btn-primary{transition:transform .15s ease,filter .15s ease;}
+  .btn-primary:hover{filter:brightness(0.93);transform:translateY(-1px);}
+  .btn-primary:active{transform:translateY(0);filter:brightness(0.88);}
+  .icon-btn{transition:background-color .15s ease,border-color .15s ease;}
+  .icon-btn:hover{background:#FAFAFA;border-color:#d8dbe2;}
+  input:focus,textarea:focus{outline:2px solid {{accentColor}};outline-offset:1px;}
 </style>
 </helmet>
 <div dir="rtl" style="direction:rtl;display:flex;min-height:100vh;width:100%;background:#FAFAFA;font-family:'Assistant',sans-serif;color:#171717;">
@@ -30,7 +46,7 @@
 
     <nav style="display:flex;flex-direction:column;gap:2px;padding:0 14px;">
       <sc-for list="{{topNav}}" as="item" hint-placeholder-count="3">
-        <div onClick="{{item.onClick}}" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:8px;cursor:pointer;background:{{item.bg}};color:{{item.color}};font-weight:{{item.weight}};">
+        <div onClick="{{item.onClick}}" class="nav-item" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:8px;cursor:pointer;background:{{item.bg}};color:{{item.color}};font-weight:{{item.weight}};">
           <div style="width:30px;height:30px;border-radius:8px;background:{{item.iconBg}};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
             <i class="{{item.icon}}" style="font-size:15px;color:{{item.iconColor}};"></i>
           </div>
@@ -41,7 +57,7 @@
       
 
       <sc-for list="{{groupNav}}" as="item" hint-placeholder-count="4">
-        <div onClick="{{item.onClick}}" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:8px;cursor:pointer;background:{{item.bg}};color:{{item.color}};">
+        <div onClick="{{item.onClick}}" class="nav-item" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:8px;cursor:pointer;background:{{item.bg}};color:{{item.color}};">
           <div style="width:30px;height:30px;border-radius:8px;background:{{item.iconBg}};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
             <i class="{{item.icon}}" style="font-size:15px;color:{{item.iconColor}};"></i>
           </div>
@@ -51,7 +67,7 @@
       </sc-for>
 
       <sc-for list="{{bottomNav}}" as="item" hint-placeholder-count="3">
-        <div onClick="{{item.onClick}}" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:8px;cursor:pointer;background:{{item.bg}};color:{{item.color}};">
+        <div onClick="{{item.onClick}}" class="nav-item" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:8px;cursor:pointer;background:{{item.bg}};color:{{item.color}};">
           <div style="width:30px;height:30px;border-radius:8px;background:{{item.iconBg}};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
             <i class="{{item.icon}}" style="font-size:15px;color:{{item.iconColor}};"></i>
           </div>
@@ -62,7 +78,7 @@
 
     <div style="margin-top:auto;padding:0 14px;">
       <sc-for list="{{footerNav}}" as="item" hint-placeholder-count="2">
-        <div onClick="{{item.onClick}}" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:8px;cursor:pointer;background:{{item.bg}};color:{{item.color}};">
+        <div onClick="{{item.onClick}}" class="nav-item" style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:8px;cursor:pointer;background:{{item.bg}};color:{{item.color}};">
           <div style="width:30px;height:30px;border-radius:8px;background:{{item.iconBg}};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
             <i class="{{item.icon}}" style="font-size:15px;color:{{item.iconColor}};"></i>
           </div>
@@ -96,7 +112,7 @@
             <sc-if value="{{hasUpdatesHome}}" hint-placeholder-val="{{true}}">
             <div style="background:#FAFAFA;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px;">
               <sc-for list="{{updatesHome}}" as="u" hint-placeholder-count="9">
-                <div style="display:flex;align-items:flex-start;gap:10px;padding:10px;background:#fff;border:1px solid #E9ECEF;border-radius:8px;">
+                <div class="card" style="display:flex;align-items:flex-start;gap:10px;padding:10px;background:#fff;border:1px solid #E9ECEF;border-radius:8px;">
                   <div style="width:26px;height:26px;border-radius:7px;background:{{u.bg}};display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;">
                     <i class="{{u.icon}}" style="color:{{u.iconColor}};font-size:12px;"></i>
                     <sc-if value="{{u.dot}}" hint-placeholder-val="{{false}}">
@@ -105,7 +121,7 @@
                   </div>
                   <div style="flex:1;min-width:0;">
                     <div style="font-size:11.5px;color:#3a3a3a;line-height:1.5;">{{u.text}}</div>
-                    <div style="font-size:10.5px;color:#b3b8c4;margin-top:2px;">...ידי לע הלעוה · העש ינפל</div>
+                    <div style="font-size:10.5px;color:#b3b8c4;margin-top:2px;">לפני שעה · הועלה על ידי...</div>
                   </div>
                 </div>
               </sc-for>
@@ -131,7 +147,7 @@
                 <sc-if value="{{hasReportsHome}}" hint-placeholder-val="{{true}}">
                 <div style="background:#FAFAFA;border-radius:8px;padding:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
                   <sc-for list="{{reportsHome}}" as="r" hint-placeholder-count="3">
-                    <div style="min-width:0;background:#fff;border:1px solid #E9ECEF;border-radius:8px;overflow:hidden;">
+                    <div class="card" style="min-width:0;background:#fff;border:1px solid #E9ECEF;border-radius:8px;overflow:hidden;">
                       <div style="height:64px;background:#fff;display:flex;align-items:center;justify-content:center;">
                         <i class="fa-solid fa-shield-halved" style="color:{{r.iconColor}};font-size:22px;"></i>
                       </div>
@@ -156,7 +172,7 @@
                 <sc-if value="{{hasFavorites}}" hint-placeholder-val="{{true}}">
                   <div style="background:#FAFAFA;border-radius:8px;padding:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
                     <sc-for list="{{favoritesHome}}" as="f" hint-placeholder-count="4">
-                      <div style="min-width:0;background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;text-align:center;min-height:118px;">
+                      <div class="card" style="min-width:0;background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;text-align:center;min-height:118px;">
                         <div style="width:56px;height:56px;border-radius:8px;background:{{f.bg}};display:flex;align-items:center;justify-content:center;">
                           <i class="{{f.icon}}" style="color:{{f.iconColor}};font-size:24px;"></i>
                         </div>
@@ -186,7 +202,7 @@
                 <sc-if value="{{col.hasItems}}" hint-placeholder-val="{{false}}">
                   <div style="display:flex;flex-direction:column;gap:10px;">
                     <sc-for list="{{col.items}}" as="it" hint-placeholder-count="2">
-                      <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;">
+                      <div class="card" style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;">
                         <div>
                           <div style="font-size:12.5px;font-weight:700;">{{it.title}}</div>
                           <div style="font-size:11px;color:#9aa0b1;">{{it.area}}</div>
@@ -236,18 +252,25 @@
             </sc-if>
             <div style="flex:1;"></div>
             <sc-if value="{{showViewToggle}}" hint-placeholder-val="{{false}}">
-              <div style="width:38px;height:38px;border:1px solid #E9ECEF;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#fff;">
+              <div class="icon-btn" style="width:38px;height:38px;border:1px solid #E9ECEF;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#fff;">
                 <i class="fa-solid fa-table-cells-large" style="color:#565c6b;font-size:14px;"></i>
               </div>
             </sc-if>
             <sc-if value="{{showNew}}" hint-placeholder-val="{{true}}">
-              <div style="display:flex;align-items:center;gap:6px;background:{{accentColor}};color:#fff;padding:10px 18px;border-radius:8px;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;">
+              <div class="btn-primary" style="display:flex;align-items:center;gap:6px;background:{{accentColor}};color:#fff;padding:10px 18px;border-radius:8px;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;">
                 <i class="fa-solid fa-plus" style="color:#fff;font-size:12px;"></i>
                 <span>חדש</span>
               </div>
             </sc-if>
+            <sc-if value="{{isContacts}}" hint-placeholder-val="{{false}}">
+              <div class="icon-btn" style="display:flex;align-items:center;gap:8px;border:1px solid #E9ECEF;border-radius:8px;padding:9px 16px;font-size:13.5px;font-weight:700;color:#171717;cursor:pointer;background:#fff;white-space:nowrap;">
+                <i class="fa-solid fa-link" style="color:#171717;font-size:13px;"></i>
+                <span>מאגר טלפונים</span>
+                <i class="fa-solid fa-pen" style="color:#565c6b;font-size:12px;"></i>
+              </div>
+            </sc-if>
             <sc-if value="{{hasFilter}}" hint-placeholder-val="{{false}}">
-              <div style="display:flex;align-items:center;gap:6px;border:1px solid #E9ECEF;border-radius:8px;padding:9px 14px;font-size:13px;font-weight:600;color:#565c6b;cursor:pointer;background:#fff;">
+              <div class="icon-btn" style="display:flex;align-items:center;gap:6px;border:1px solid #E9ECEF;border-radius:8px;padding:9px 14px;font-size:13px;font-weight:600;color:#565c6b;cursor:pointer;background:#fff;">
                 <span>{{filterLabel}}</span>
                 <i class="fa-solid fa-filter" style="color:#565c6b;font-size:12px;"></i>
               </div>
@@ -293,7 +316,7 @@
           <sc-if value="{{hasFiles}}" hint-placeholder-val="{{true}}">
           <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;">
             <sc-for list="{{fileCards}}" as="fl" hint-placeholder-count="10">
-              <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;overflow:hidden;">
+              <div class="card" style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;overflow:hidden;">
                 <div style="background:{{fl.bg}};height:120px;display:flex;align-items:center;justify-content:center;position:relative;">
                   <i class="{{fl.icon}}" style="color:{{fl.iconColor}};font-size:30px;"></i>
                   <div style="position:absolute;top:10px;right:10px;display:flex;gap:6px;">
@@ -328,7 +351,7 @@
           <sc-if value="{{hasApps}}" hint-placeholder-val="{{true}}">
           <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;">
             <sc-for list="{{apps}}" as="a" hint-placeholder-count="13">
-              <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;overflow:hidden;">
+              <div class="card" style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;overflow:hidden;">
                 <div style="background:#FBE4C7;height:120px;display:flex;align-items:center;justify-content:center;">
                   <i class="fa-solid fa-cube" style="color:#F4AA46;font-size:34px;"></i>
                 </div>
@@ -349,7 +372,7 @@
           <sc-if value="{{hasFavorites}}" hint-placeholder-val="{{true}}">
             <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;">
               <sc-for list="{{favoritesFull}}" as="f" hint-placeholder-count="6">
-                <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;overflow:hidden;">
+                <div class="card" style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;overflow:hidden;">
                   <div style="background:{{f.bg}};height:120px;display:flex;align-items:center;justify-content:center;">
                     <i class="{{f.icon}}" style="color:{{f.iconColor}};font-size:30px;"></i>
                   </div>
@@ -368,7 +391,7 @@
               </div>
               <div style="font-size:16px;font-weight:700;color:#171717;">עדיין אין לכם מועדפים</div>
               <div style="font-size:13px;color:#9aa0b1;max-width:320px;text-align:center;">סמנו תיקיות, דוחות או מסמכים בכוכב כדי למצוא אותם כאן במהירות.</div>
-              <div style="background:#F4AA46;color:#fff;padding:11px 24px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;">עיינו בתיקיות</div>
+              <div class="btn-primary" style="background:#F4AA46;color:#fff;padding:11px 24px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;">עיינו בתיקיות</div>
             </div>
           </sc-if>
         </sc-if>
@@ -386,7 +409,7 @@
           <sc-if value="{{hasReports}}" hint-placeholder-val="{{true}}">
           <div style="display:flex;flex-direction:column;gap:12px;">
             <sc-for list="{{reportsFull}}" as="r" hint-placeholder-count="7">
-              <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
+              <div class="card" style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
                 <div style="width:42px;height:42px;border-radius:8px;background:#FBE4C7;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                   <i class="fa-solid fa-shield-halved" style="color:#F4AA46;font-size:18px;"></i>
                 </div>
@@ -421,7 +444,7 @@
             </div>
             <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;">
               <sc-for list="{{guideItems}}" as="g" hint-placeholder-count="10">
-                <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;overflow:hidden;position:relative;">
+                <div class="card" style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;overflow:hidden;position:relative;">
                   <sc-if value="{{g.isNew}}" hint-placeholder-val="{{false}}">
                     <span style="position:absolute;top:10px;left:10px;font-size:10px;font-weight:800;color:#fff;background:#E4484D;padding:3px 10px;border-radius:6px;z-index:1;">חדש!</span>
                   </sc-if>
@@ -450,21 +473,25 @@
             </div>
           </sc-if>
           <sc-if value="{{hasContacts}}" hint-placeholder-val="{{true}}">
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
-            <sc-for list="{{contacts}}" as="p" hint-placeholder-count="13">
-              <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;">
-                <div style="width:96px;height:96px;border-radius:50%;background:{{p.bg}};display:flex;align-items:center;justify-content:center;">
-                  <i class="fa-solid fa-user" style="color:{{p.iconColor}};font-size:38px;"></i>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;">
+            <sc-for list="{{contacts}}" as="p" hint-placeholder-count="10">
+              <div class="card" style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;position:relative;">
+                <div style="position:absolute;top:14px;right:14px;display:flex;gap:6px;">
+                  <div class="icon-btn" style="width:24px;height:24px;border-radius:6px;background:#F3F4F6;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-pen" style="color:#565c6b;font-size:10px;"></i></div>
+                  <div class="icon-btn" style="width:24px;height:24px;border-radius:6px;background:#F3F4F6;display:flex;align-items:center;justify-content:center;"><i class="fa-solid fa-download" style="color:#565c6b;font-size:10px;"></i></div>
                 </div>
-                <div style="font-size:18px;font-weight:600;">איש קשר</div>
-                <div style="display:flex;flex-direction:column;width:100%;gap:4px;">
-                  <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:8px 0;">
-                    <span style="font-size:14px;color:#5D7285;">123-456</span>
-                    <i class="fa-solid fa-phone" style="color:#F4AA46;font-size:14px;"></i>
+                <div style="width:88px;height:88px;border-radius:50%;overflow:hidden;background:{{p.bg}};">
+                  <image-slot id="contact-avatar-{{$index}}" shape="circle" placeholder="תמונת פרופיל" style="width:100%;height:100%;"></image-slot>
+                </div>
+                <div style="font-size:17px;font-weight:600;">איש קשר</div>
+                <div style="display:flex;flex-direction:column;width:100%;gap:6px;">
+                  <div style="display:flex;align-items:center;justify-content:center;gap:8px;">
+                    <span style="font-size:13.5px;color:#5D7285;">123-456</span>
+                    <div style="width:26px;height:26px;border-radius:7px;background:#FBE0E0;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-solid fa-phone" style="color:#E85D75;font-size:12px;"></i></div>
                   </div>
-                  <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:8px 0;border-top:1px solid #F3F3F3;">
-                    <span style="font-size:14px;color:#5D7285;">050-1234567</span>
-                    <i class="fa-solid fa-mobile-screen" style="color:#F4AA46;font-size:14px;"></i>
+                  <div style="display:flex;align-items:center;justify-content:center;gap:8px;">
+                    <span style="font-size:13.5px;color:#5D7285;">050-1234567</span>
+                    <div style="width:26px;height:26px;border-radius:7px;background:#DFF3E7;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-solid fa-mobile-screen" style="color:#34A263;font-size:12px;"></i></div>
                   </div>
                 </div>
               </div>
@@ -500,7 +527,7 @@
                 <div style="display:flex;align-items:center;gap:6px;border:1px solid #E9ECEF;background:#fff;border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:600;color:#565c6b;">
                   <span>אזור</span><i class="fa-solid fa-chevron-down" style="color:#565c6b;font-size:10px;"></i>
                 </div>
-                <div style="background:{{accentColor}};color:#fff;padding:9px 22px;border-radius:8px;font-size:13px;font-weight:700;">פרסם</div>
+                <div class="btn-primary" style="background:{{accentColor}};color:#fff;padding:9px 22px;border-radius:8px;font-size:13px;font-weight:700;">פרסם</div>
               </div>
             </div>
             <sc-if value="{{hasUpdatesFullEmpty}}" hint-placeholder-val="{{false}}">
@@ -515,7 +542,7 @@
             <sc-if value="{{hasUpdatesFull}}" hint-placeholder-val="{{true}}">
             <div style="display:flex;flex-direction:column;gap:12px;">
               <sc-for list="{{updatesFull}}" as="u" hint-placeholder-count="9">
-                <div style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
+                <div class="card" style="background:#fff;border:1px solid #E9ECEF;border-radius:8px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
                   <sc-if value="{{u.pinned}}" hint-placeholder-val="{{false}}">
                     <i class="fa-solid fa-thumbtack" style="color:#E4484D;font-size:14px;flex-shrink:0;"></i>
                   </sc-if>
@@ -524,7 +551,7 @@
                   </sc-if>
                   <div style="flex:1;">
                     <div style="font-size:12.5px;color:#3a3a3a;line-height:1.6;">{{u.text}}</div>
-                    <div style="font-size:11px;color:#c7cbd6;margin-top:4px;">...ידי לע הלעוה · העש ינפל</div>
+                    <div style="font-size:11px;color:#c7cbd6;margin-top:4px;">לפני שעה · הועלה על ידי...</div>
                   </div>
                   <div style="width:34px;height:34px;border-radius:9px;background:{{u.bg}};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                     <i class="{{u.icon}}" style="color:{{u.iconColor}};font-size:15px;"></i>
@@ -545,7 +572,7 @@
               </sc-for>
             </div>
             <sc-for list="{{users}}" as="us" hint-placeholder-count="7">
-              <div style="display:grid;grid-template-columns:1.6fr repeat(10,1fr);align-items:center;padding:14px 20px;border-top:1px solid #f3f3f3;">
+              <div class="row-hover" style="display:grid;grid-template-columns:1.6fr repeat(10,1fr);align-items:center;padding:14px 20px;border-top:1px solid #f3f3f3;">
                 <div style="display:flex;align-items:center;gap:10px;">
                   <div style="width:30px;height:30px;border-radius:50%;background:#EAF4DC;flex-shrink:0;"></div>
                   <span style="font-size:13px;font-weight:600;">שם</span>
@@ -721,7 +748,7 @@ class Component extends DCLogic {
     const categories = categoryNames.map((c, i) => ({ title: c, bg: i === 0 ? accentColor : '#f4f4f4', color: i === 0 ? '#fff' : '#565c6b' }));
     const guideItems = new Array(10).fill(0).map((_, i) => ({ title: 'כותרת | לורם איפסום או בקיצור ליפסום', isNew: i < 5 }));
 
-    const contacts = new Array(13).fill(0).map((_, i) => this.pick(i));
+    const contacts = new Array(15).fill(0).map((_, i) => this.pick(i));
 
     const weekDays = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'];
     const calendarDays = new Array(35).fill(0).map((_, i) => {
