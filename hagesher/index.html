@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<svg id="land" aria-hidden="true" viewBox="0 0 400 900" preserveAspectRatio="xMidYMid slice"></svg>
+<canvas id="land" aria-hidden="true"></canvas>
 <main>
   <header>
     <h1>הגשר</h1>
@@ -34,7 +34,7 @@
   <section id="game">
     <div id="roombar" class="card" hidden></div>
     <div id="bridge">
-      <svg id="deck" aria-hidden="true"></svg>
+      <i class="rope r"></i><i class="rope l"></i><i class="post tr"></i><i class="post tl"></i><i class="post br"></i><i class="post bl"></i>
       <div id="upper" class="planks"></div>
       <div id="mid">
         <form id="form" autocomplete="off">
@@ -53,6 +53,7 @@
 <dialog id="dlg"><div id="dlg-body"></div><form method="dialog"><button class="go">סגירה</button></form></dialog>
 <script src="pairs.js"></script>
 <script src="judge.js"></script>
+<script src="scenery.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
