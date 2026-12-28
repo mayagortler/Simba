@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הגשר</title>
+<meta name="claude:search" content="הגשר הוא משחק יומי ושיתופי של שרשרת מילים בעברית, בהשראת WordChain. בונים גשר חבלים שכל קרש בו הוא מילה, בין שתי מילים רחוקות, מעל נוף שנראה מגובה.">
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="land" aria-hidden="true" viewBox="0 0 400 900" preserveAspectRatio="xMidYMid slice"></svg>
+<main>
+  <header class="stamp">
+    <div class="pic">
+      <h1>הגשר</h1>
+      <p>קרש אחר קרש, ממילה למילה</p>
+    </div>
+  </header>
+  <nav>
+    <button id="tab-daily" aria-pressed="true">האתגר היומי</button>
+    <button id="tab-coop" aria-pressed="false">עם חברים</button>
+    <button id="btn-stats">הנתונים שלי</button>
+    <button id="btn-help">איך משחקים</button>
+  </nav>
+  <p id="notice" class="note" role="status" hidden></p>
+
+  <section id="lobby" class="card" hidden>
+    <h2>גשר משותף</h2>
+    <label for="name">השם שלך בחדר</label>
+    <input id="name" maxlength="16" autocomplete="off">
+    <button id="create" class="go">פתיחת חדר חדש</button>
+    <label for="code">או קוד של חדר קיים</label>
+    <div class="row"><input id="code" maxlength="5" dir="ltr" autocomplete="off"><button id="join" class="go">הצטרפות</button></div>
+  </section>
+
+  <section id="game">
+    <div id="roombar" class="card" hidden></div>
+    <div id="bridge" aria-live="polite"></div>
+    <form id="form" autocomplete="off">
+      <label for="word" id="ask"></label>
+      <div class="row"><input id="word" enterkeyhint="send"><button class="go" id="send">להניח קרש</button></div>
+      <div class="row small"><button type="button" id="hint">רמז</button><button type="button" id="giveup">ויתור</button></div>
+    </form>
+    <p id="msg" class="note" role="status" hidden></p>
+    <ul id="rejected"></ul>
+    <section id="end" hidden></section>
+  </section>
+</main>
+<dialog id="dlg"><div id="dlg-body"></div><form method="dialog"><button class="go">סגירה</button></form></dialog>
+<script src="pairs.js"></script>
+<script src="judge.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
