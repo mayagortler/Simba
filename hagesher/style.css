@@ -32,7 +32,7 @@ input { font: 600 1.2rem var(--body); min-height: 46px; width: 100%; min-width: 
 .note { margin: 0; background: var(--card); border-radius: 10px; padding: 10px 14px; }
 
 /* the rope bridge */
-#bridge { position: relative; padding: 46px 0 26px; }
+#bridge { position: relative; padding: 46px 0 26px; display: flex; flex-direction: column; min-height: min(520px, 68vh); }
 #deck { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .planks { display: flex; flex-direction: column; align-items: center; gap: 20px; }
 .plank { position: relative; z-index: 1; width: 54%; padding: 7px 10px; text-align: center; overflow-wrap: anywhere;
@@ -40,7 +40,7 @@ input { font: 600 1.2rem var(--body); min-height: 46px; width: 100%; min-width: 
 .plank small { display: block; font: 600 .75rem var(--body); color: var(--soft); }
 .plank.end { width: 60%; background: var(--card); font-size: 1.6rem; }
 .plank.new { animation: drop .5s ease-out; }
-#mid { position: relative; z-index: 2; width: 66%; margin: 40px auto; display: flex; flex-direction: column; gap: 6px; }
+#mid { position: relative; z-index: 2; width: 66%; margin: auto; padding: 28px 0; display: flex; flex-direction: column; gap: 6px; }
 #form { background: var(--card); border-radius: 14px; padding: 8px; box-shadow: 0 6px 18px #2b2a3333; text-align: center; }
 .field { display: flex; gap: 6px; }
 .field input { flex: 1; }
