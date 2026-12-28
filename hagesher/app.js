@@ -7,24 +7,54 @@
     set(k, v) { try { localStorage.setItem("hg:" + k, JSON.stringify(v)); } catch (e) {} }
   };
 
-  // ---------- landscape seen from high up ----------
+  // ---------- landscape seen from high up, kept quiet so the bridge leads ----------
+  const svgAdd = (svg, tag, a) => { const n = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in a) n.setAttribute(k, a[k]); svg.appendChild(n); };
   (function land() {
-    const svg = $("land");
-    const add = (tag, a) => { const n = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in a) n.setAttribute(k, a[k]); svg.appendChild(n); };
-    add("rect", { width: 400, height: 900, fill: "#047a9c" });
-    for (let i = 0; i < 14; i++) add("path", { d: `M${110 + (i * 67) % 170} ${40 + i * 63}h${24 + (i * 13) % 30}`, stroke: "#49bac4", "stroke-width": 3, "stroke-linecap": "round" });
-    add("path", { d: "M0 0H95C60 130 120 250 70 390S30 640 90 760S60 860 80 900H0Z", fill: "#2f8b3c" });
-    add("path", { d: "M400 0H320C350 150 285 270 335 420S380 650 310 750S345 860 325 900H400Z", fill: "#2f8b3c" });
-    for (let i = 0; i < 46; i++) {
-      const left = i % 2 === 0, x = left ? (i * 37) % 62 : 400 - ((i * 41) % 62), y = (i * 89) % 900, r = 12 + (i * 7) % 16;
-      add("circle", { cx: x + 4, cy: y + 7, r, fill: "#0c2f38", opacity: .25 });
-      add("circle", { cx: x, cy: y, r, fill: i % 3 ? "#0b5746" : "#247a44" });
-    }
-    add("path", { d: "M238 575l11 14v34h-22v-34z", fill: "#0c2f38" });
-    add("path", { d: "M231 626l-12 70M245 626l12 70", stroke: "#f6e4c4", "stroke-width": 3, opacity: .6, fill: "none" });
-    for (const [x, y, s] of [[40, 190, 1], [305, 90, .7], [290, 500, .9], [55, 720, .75]])
-      add("path", { transform: `translate(${x} ${y}) scale(${s})`, fill: "#f6e4c4", opacity: .92, d: "M0 40Q2 20 26 22Q34-2 62 4Q86 8 88 24Q114 20 116 40Z" });
+    const add = (tag, a) => svgAdd($("land"), tag, a);
+    add("rect", { width: 400, height: 900, fill: "#cfeaf0" });
+    add("path", { d: "M0 0H70C35 140 90 270 45 420S10 650 55 780S30 870 45 900H0Z", fill: "#cbe3c4" });
+    add("path", { d: "M400 0H350C375 160 325 290 365 440S395 660 345 770S370 850 355 900H400Z", fill: "#cbe3c4" });
+    for (let i = 0; i < 16; i++) add("circle", { cx: i % 2 ? 6 + (i * 13) % 26 : 394 - (i * 17) % 26, cy: 30 + (i * 173) % 860, r: 9 + (i * 5) % 9, fill: "#a9cfa6" });
+    for (let i = 0; i < 9; i++) add("path", { d: `M${80 + (i * 97) % 220} ${90 + i * 95}h26`, stroke: "#fff", "stroke-width": 3, "stroke-linecap": "round" });
   })();
+
+  // ---------- the rope bridge: a sagging diagonal deck, drawn to fit its planks ----------
+  function draw() {
+    const box = $("bridge"), svg = $("deck"), W = box.clientWidth, H = box.clientHeight;
+    if (!W || !H) return;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.textContent = "";
+    const top = 56, bottom = H - 22, half = W * .32, tilt = 30, rail = 42, lean = 15;
+    const cx = y => { const t = Math.min(1, Math.max(0, (y - top) / (bottom - top))); return W / 2 + W * .13 * (1 - 2 * t) - 24 * Math.sin(Math.PI * t); };
+    box.querySelectorAll(".plank, #mid").forEach(e => {
+      const y = (e.offsetParent === box ? 0 : e.parentElement.offsetTop) + e.offsetTop + e.offsetHeight / 2;
+      e.style.translate = `${cx(y) - W / 2}px 0`;
+    });
+    const edge = (y, side) => [cx(y) + side * half, y - side * tilt / 2];
+    const add = (tag, a) => svgAdd(svg, tag, a);
+    const pts = a => a.map(p => p.join(",")).join(" ");
+    for (let y = top; y <= bottom - 10; y += 15) {
+      const l = edge(y, -1), r = edge(y, 1);
+      add("polygon", { points: pts([[l[0], l[1] + 11], [r[0], r[1] + 11], [r[0], r[1] + 16], [l[0], l[1] + 16]]), fill: "#7a5230" });
+      add("polygon", { points: pts([l, r, [r[0], r[1] + 11], [l[0], l[1] + 11]]), fill: "#b9834f" });
+    }
+    for (const side of [-1, 1]) {
+      const line = [];
+      for (let y = top; y <= bottom; y += 6) line.push(edge(y, side));
+      line.push(edge(bottom, side));
+      const out = i => side * lean * (.6 + .4 * Math.sin(Math.PI * i / (line.length - 1)));
+      const hand = line.map(([x, y], i) => [x + out(i), y - rail + 16 * Math.sin(Math.PI * i / (line.length - 1))]);
+      const cord = (tag, a, width) => { for (const [stroke, w] of [["#8d93ad", width + 2], ["#fff", width]]) add(tag, { ...a, stroke, "stroke-width": w, fill: "none", "stroke-linecap": "round" }); };
+      for (let i = 4; i < line.length - 2; i += 5) cord("path", { d: `M${line[i]}L${hand[i]}` }, 1.5);
+      cord("polyline", { points: pts(hand) }, 3);
+      for (const y of [top, bottom]) {
+        const [ex, ey] = edge(y, side), x = ex + side * lean * .6;
+        add("rect", { x: x - 6, y: ey - rail - 8, width: 12, height: rail + 24, rx: 3, fill: "#8a5c36" });
+        add("ellipse", { cx: x, cy: ey - rail - 8, rx: 6, ry: 3, fill: "#c4925f" });
+      }
+    }
+  }
+  addEventListener("resize", draw);
+  document.fonts?.ready.then(draw);
 
   // ---------- platform ----------
   let db = null, room = null, me = null, ready = false;
@@ -114,29 +144,32 @@
     $("lobby").hidden = !(mode === "coop" && !coop);
     $("game").hidden = !s;
     if (!s) return;
-    const p = pairOf(s), b = $("bridge");
-    b.textContent = "";
-    b.appendChild(plank(p[0], "end"));
-    s.top.forEach(l => b.appendChild(plank(l.w, "", l.by)));
-    if (s.closer) b.appendChild(plank(s.closer.w, "", s.closer.by));
-    else { b.appendChild(el("div", "gap")); b.appendChild(el("div", "gap")); }
-    [...s.bottom].reverse().forEach(l => b.appendChild(plank(l.w, "", l.by)));
-    b.appendChild(plank(p[p.length - 1], "end"));
+    const p = pairOf(s), up = $("upper"), low = $("lower");
+    up.textContent = low.textContent = "";
+    up.appendChild(plank(p[0], "end"));
+    s.top.forEach(l => up.appendChild(plank(l.w, "", l.by)));
+    if (s.closer) up.appendChild(plank(s.closer.w, "", s.closer.by));
+    [...s.bottom].reverse().forEach(l => low.appendChild(plank(l.w, "", l.by)));
+    low.appendChild(plank(p[p.length - 1], "end"));
 
     const [a, z] = ends(s), playing = s.status === "play";
     const waiting = mode === "coop" && Object.keys(s.players).length < 2;
     $("form").hidden = !playing;
-    $("ask").textContent = waiting ? "מחכים לעוד שחקן. שתפו את קוד החדר." : `מילה שקשורה ל„${a}” או ל„${z}”`;
+    $("actions").hidden = !playing;
+    $("mid").hidden = !playing && $("msg").hidden;
+    $("ask").textContent = waiting ? "מחכים לעוד שחקן. שתפו את קוד החדר." : busy ? "בודקים…" : `קשורה ל„${a}” או ל„${z}”`;
     $("word").disabled = $("send").disabled = busy || !ready || waiting;
     $("hint").disabled = $("giveup").disabled = busy || !ready || waiting;
-    $("send").textContent = busy ? "בודקים…" : "להניח קרש";
     const rej = $("rejected"); rej.textContent = "";
     s.rejected.slice(-5).reverse().forEach(r => rej.appendChild(el("li", "", `${r.w}: ${r.why}`)));
+    $("history").hidden = !s.rejected.length;
+    $("history").querySelector("summary").textContent = `ניסיונות שנדחו (${s.rejected.length})`;
     if (mode === "coop") renderRoom();
     else $("roombar").hidden = true;
     renderEnd(s);
+    draw();
   }
-  function say(t) { $("msg").textContent = t || ""; $("msg").hidden = !t; }
+  function say(t) { $("msg").textContent = t || ""; $("msg").hidden = !t; if (t) $("mid").hidden = false; draw(); }
 
   // ---------- end screen, with the shortest bridge ----------
   function chips(words, missing) {
@@ -246,7 +279,7 @@
     const res = await Judge.evaluate(w, a, z, chainOf(daily));
     markPlayed();
     if (res.outcome === "reject") { daily.rejects++; daily.rejected.push({ w, why: res.reason }); say(res.reason); }
-    else { place(daily, w, res, me); say(praise(res)); if (daily.status === "closed") markSolved(); }
+    else { place(daily, w, res, me); say(res.outcome === "close" ? "" : praise(res)); if (daily.status === "closed") markSolved(); }
     saveDaily();
   }
   async function hint() {
@@ -329,7 +362,7 @@
         else if (res.outcome === "reject") { r.rejects++; r.rejected = [...r.rejected, { w, why: res.reason }].slice(-12); }
         else place(r, w, res, me);
       });
-      if (!stale) { say(res.outcome === "reject" ? res.reason : praise(res)); return; }
+      if (!stale) { say(res.outcome === "reject" ? res.reason : res.outcome === "close" ? "" : praise(res)); return; }
     }
     say("הגשר השתנה תוך כדי בדיקה. שלחו שוב.");
   }
