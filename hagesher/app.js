@@ -107,20 +107,20 @@
     const waiting = mode === "coop" && Object.keys(s.players).length < 2;
     $("form").hidden = !playing;
     $("actions").hidden = !playing;
-    $("mid").hidden = !playing && $("msg").hidden;
-    $("bridge").classList.toggle("closed", !playing);
-    $("ask").textContent = waiting ? "מחכים לעוד שחקן. שתפו את קוד החדר." : busy ? "בודקים…" : `קשורה ל„${a}” או ל„${z}”`;
-    $("word").disabled = $("send").disabled = busy || !ready || waiting;
+        $("bridge").classList.toggle("closed", !playing);
+    $("word").placeholder = waiting ? "מחכים לשחקן נוסף" : "כתבי מילה";
+    $("word").disabled = busy || !ready || waiting;
+    $("send").disabled = $("word").disabled || !$("word").value.trim();
+    $("send").classList.toggle("busy", busy);
     $("hint").disabled = $("giveup").disabled = busy || !ready || waiting;
     const rej = $("rejected"); rej.textContent = "";
-    s.rejected.slice(-5).reverse().forEach(r => rej.appendChild(el("li", "", `${r.w}: ${r.why}`)));
-    $("history").hidden = !s.rejected.length;
-    $("history").querySelector("summary").textContent = `ניסיונות שנדחו (${s.rejected.length})`;
+    rej.hidden = !s.rejected.length || !playing;
+    s.rejected.slice(-5).reverse().forEach(r => { const li = el("li", "", r.w); li.title = r.why; rej.appendChild(li); });
     if (mode === "coop") renderRoom();
     else $("roombar").hidden = true;
     renderEnd(s);
   }
-  function say(t) { $("msg").textContent = t || ""; $("msg").hidden = !t; if (t) $("mid").hidden = false; }
+  function say(t) { $("msg").textContent = t || ""; $("msg").hidden = !t; }
 
   // ---------- end screen, with the shortest bridge ----------
   function chips(words, missing) {
@@ -140,14 +140,14 @@
     box.textContent = "";
     box.appendChild(el("h2", "", solved ? "הגשר הושלם!" : "הגשר נשאר פתוח"));
     const mine = el("div", "compare");
-    mine.appendChild(el("h3", "", (mode === "coop" ? "הגשר של החדר" : "הגשר שלך") + `: ${links(linkCount(s))}${solved ? "" : ", לא נסגר"}`));
+    mine.appendChild(el("h3", "", (mode === "coop" ? "הגשר של החדר" : "הגשר שלך") + ` · ${links(linkCount(s))}${solved ? "" : ", לא נסגר"}`));
     const words = chainOf(s);
     if (!solved) words.splice(s.top.length + 1, 0, "?");
     mine.appendChild(chips(words));
     box.appendChild(mine);
     const short = el("div", "compare");
     if (best) {
-      short.appendChild(el("h3", "", `הגשר הקצר ביותר: ${links(best.chain.length - 2)}`));
+      short.appendChild(el("h3", "", `הגשר הקצר ביותר · ${links(best.chain.length - 2)}`));
       short.appendChild(chips(best.chain));
       if (best.more) short.appendChild(el("p", "", "יש עוד דרכים באותו אורך."));
     } else {
@@ -156,10 +156,10 @@
       if (!end.loading) { const r = el("button", "go", "לבדוק שוב"); r.onclick = () => { end = null; render(); }; short.appendChild(r); }
     }
     box.appendChild(short);
-    if (found) box.appendChild(el("p", "best", "מצאת את הגשר הקצר ביותר! בונוס 200 נקודות"));
+    if (found) box.appendChild(el("p", "best", "מצאת את הגשר הקצר ביותר! ‎+200"));
     box.appendChild(el("p", "score", `ניקוד: ${score(s, found)}`));
     if (mode === "daily") {
-      box.appendChild(el("p", "", `רצף: ${count(liveStreak(), "יום אחד", "ימים")}. אתגר חדש מחר.`));
+      box.appendChild(el("p", "meta", `רצף: ${count(liveStreak(), "יום אחד", "ימים")}. אתגר חדש מחר.`));
       const share = el("button", "go", "שיתוף התוצאה");
       share.onclick = async () => {
         const text = `הגשר ${daily.date}\n${solved ? "🟨".repeat(linkCount(s)) + " " + linkCount(s) + " חוליות" : "לא נסגר"}${found ? " ⭐" : ""}\nניקוד ${score(s, found)} · רצף ${liveStreak()}`;
@@ -169,7 +169,7 @@
       box.appendChild(share);
     } else {
       const personal = Object.keys(s.players).map(id => `${nameOf(id)}: ${[...s.top, ...s.bottom, ...(s.closer ? [s.closer] : [])].filter(l => l.by.includes(id)).length}`);
-      box.appendChild(el("p", "", "קרשים לכל שחקן · " + personal.join(" · ")));
+      box.appendChild(el("p", "meta", "קרשים לכל שחקן · " + personal.join(" · ")));
       const again = el("button", "go", "סבב חדש");
       again.onclick = newRound;
       box.appendChild(again);
@@ -185,12 +185,12 @@
   }
 
   function errorText(e) {
-    if (e?.code === "not_granted") return "כדי לבדוק מילים צריך לאשר לדף להשתמש ב־Claude. טענו את הדף מחדש ואשרו.";
-    if (e?.code === "rate_limited") return "יותר מדי בדיקות כרגע. חכו קצת ושלחו שוב. הניסיון לא נספר.";
-    if (e?.code === "no_sample") return "השופט לא זמין בתצוגה הזו.";
-    if (e?.code === "busy") return "החדר עסוק. שלחו שוב.";
+    if (e?.code === "not_granted") return "צריך לאשר שימוש ב־Claude ולטעון מחדש";
+    if (e?.code === "rate_limited") return "יותר מדי בדיקות, נסו עוד רגע";
+    if (e?.code === "no_sample") return "השופט לא זמין כאן";
+    if (e?.code === "busy") return "החדר עסוק, נסו שוב";
     if (e?.code === "invalid_argument") return "אין לך הרשאת כתיבה בדף. בעלת הדף צריכה לתת הרשאת Contributor.";
-    return "הבדיקה נכשלה טכנית. הניסיון לא נספר, שלחו שוב.";
+    return "הבדיקה נכשלה, נסו שוב";
   }
 
   // ---------- stats ----------
@@ -210,8 +210,6 @@
     else if (res.outcome === "top") s.top.push(link);
     else s.bottom.push(link);
   }
-  const praise = res => res.outcome === "close" ? "הגשר נסגר!" : res.outcome === "top" ? "קרש נוסף מלמעלה." : "קרש נוסף מלמטה.";
-
   async function submit(ev) {
     ev.preventDefault();
     if (busy || !ready) return;
@@ -230,7 +228,7 @@
     const res = await Judge.evaluate(w, a, z, chainOf(daily));
     markPlayed();
     if (res.outcome === "reject") { daily.rejects++; daily.rejected.push({ w, why: res.reason }); say(res.reason); }
-    else { place(daily, w, res, me); say(res.outcome === "close" ? "" : praise(res)); if (daily.status === "closed") markSolved(); }
+    else { place(daily, w, res, me); if (daily.status === "closed") markSolved(); }
     saveDaily();
   }
   async function hint() {
@@ -239,18 +237,18 @@
     try {
       const [a, z] = ends(s);
       const h = await Judge.hint(a, z, chainOf(s), pairOf(s).slice(1, -1));
-      if (!h) say("לא נמצא רמז שעובר את הבדיקה. נסו שוב.");
+      if (!h) say("אין רמז כרגע, נסו שוב");
       else {
         if (mode === "daily") { markPlayed(); daily.hints++; saveDaily(); }
         else await withRoom(code, r => { r.hints++; });
-        say(`רמז: נסו את „${h.word}”, ליד „${h.near}”.`);
+        say(`רמז: ${h.word}`);
       }
     } catch (e) { say(errorText(e)); }
     busy = false; render();
   }
   let armed = 0;
   async function giveUp() {
-    if (Date.now() - armed > 4000) { armed = Date.now(); say(mode === "daily" ? "ויתור קוטע את הרצף. לחצו שוב על „ויתור” לאישור." : "לחצו שוב על „ויתור” כדי להצביע בעד ויתור."); return; }
+    if (Date.now() - armed > 4000) { armed = Date.now(); say(mode === "daily" ? "לחצו שוב לאישור. הרצף יתאפס" : "לחצו שוב כדי להצביע"); return; }
     armed = 0; say("");
     if (mode === "daily") { markPlayed(); daily.status = "gaveup"; stats.streak = 0; saveDaily(); render(); return; }
     try {
@@ -313,7 +311,7 @@
         else if (res.outcome === "reject") { r.rejects++; r.rejected = [...r.rejected, { w, why: res.reason }].slice(-12); }
         else place(r, w, res, me);
       });
-      if (!stale) { say(res.outcome === "reject" ? res.reason : res.outcome === "close" ? "" : praise(res)); return; }
+      if (!stale) { say(res.outcome === "reject" ? res.reason : ""); return; }
     }
     say("הגשר השתנה תוך כדי בדיקה. שלחו שוב.");
   }
@@ -405,6 +403,7 @@
   ]);
 
   $("form").addEventListener("submit", submit);
+  $("word").addEventListener("input", () => { $("send").disabled = busy || !$("word").value.trim(); say(""); });
   $("hint").onclick = hint;
   $("giveup").onclick = giveUp;
   $("tab-daily").onclick = () => { mode = "daily"; shown.clear(); say(""); render(); };

@@ -69,7 +69,7 @@
       const [c, dot] = paints[i % paints.length];
       bush(x, y + s * .5, s, c, dot);
     }
-    for (let i = 0; i < 70; i++) {
+    for (let i = 0; i < 34; i++) {
       const x = rnd(0, W), y = rnd(H * .45, H);
       oval(x, y, 2.2, 2.2, ["#fffaf0", "#e2553a", "#3568a8", "#f0a0a8"][i % 4]);
     }
@@ -83,8 +83,9 @@
       m.addColorStop(0, "#f8f4e600"); m.addColorStop(.5, "#f8f4e6" + a); m.addColorStop(1, "#f8f4e600");
       g.fillStyle = m; g.fillRect(0, H * y, W, H * h);
     }
+    rect(0, 0, W, H, "#f8f4e62b"); // a light veil keeps the controls readable
     // paper grain
-    for (let i = 0, n = W * H / 14; i < n; i++) rect(rnd(0, W), rnd(0, H), 1.3, 1.3, i % 2 ? "#ffffff3d" : "#1c3a2a26");
+    for (let i = 0, n = W * H / 22; i < n; i++) rect(rnd(0, W), rnd(0, H), 1.3, 1.3, i % 2 ? "#ffffff30" : "#1c3a2a1a");
   }
 
   let timer;

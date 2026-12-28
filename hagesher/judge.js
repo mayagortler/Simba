@@ -87,28 +87,28 @@
 
   function localCheck(raw, chain) {
     const w = clean(raw);
-    if (!w) return { w, error: "כתבי מילה לפני ההגשה." };
-    if (w.includes(" ")) return { w, error: "מגישים מילה אחת בלבד, לא ביטוי." };
-    if (!HEB.test(w)) return { w, error: "רק אותיות בעברית, בלי ראשי תיבות." };
-    if (w.length > 20) return { w, error: "המילה ארוכה מדי." };
-    if (w.length < 2) return { w, error: "מילה צריכה לפחות שתי אותיות." };
+    if (!w) return { w, error: "כתבי מילה" };
+    if (w.includes(" ")) return { w, error: "מילה אחת בלבד" };
+    if (!HEB.test(w)) return { w, error: "רק אותיות בעברית" };
+    if (w.length > 20) return { w, error: "מילה ארוכה מדי" };
+    if (w.length < 2) return { w, error: "לפחות שתי אותיות" };
     const dup = chain.find(c => sameForm(w, c));
-    if (dup) return { w, error: `„${dup}” כבר על הגשר.` };
+    if (dup) return { w, error: "כבר על הגשר" };
     return { w };
   }
 
   async function evaluate(word, top, bottom, chain) {
     const a = await assess(word, [top, bottom]);
-    if (!a.exists) return { outcome: "reject", reason: a.why || "המילה לא קיימת בעברית בצורה שהוקלדה." };
+    if (!a.exists) return { outcome: "reject", reason: "אין מילה כזו בעברית" };
     for (const c of chain) {
       const other = await cached("words/" + key(c));
-      if (a.lemma === c || (other && other.lemma === a.lemma)) return { outcome: "reject", reason: `זו צורה של „${c}”, שכבר על הגשר.` };
+      if (a.lemma === c || (other && other.lemma === a.lemma)) return { outcome: "reject", reason: "כבר על הגשר" };
     }
     const up = a.rel[top] || {}, down = a.rel[bottom] || {};
     if (up.ok && down.ok) return { outcome: "close", reason: `${up.why} ${down.why}` };
     if (up.ok) return { outcome: "top", reason: up.why };
     if (down.ok) return { outcome: "bottom", reason: down.why };
-    return { outcome: "reject", reason: `אין קשר ברור לאף קצה. ${up.why || ""} ${down.why || ""}`.trim() };
+    return { outcome: "reject", reason: "לא קשורה לאף אחת מהמילים" };
   }
 
   async function chainHolds(chain) {
